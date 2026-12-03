@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-tier="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub · All Screens</title>
+<!-- Hub search and sharing metadata -->
+<meta name="description" content="Browse Hub app screens for phones and desktop: onboarding, AI tasks, device pairing, remote control, routines, and settings in light and dark mode.">
+<meta name="application-name" content="Hub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hub · All Screens">
+<meta property="og:description" content="Browse Hub app screens for phones and desktop: onboarding, AI tasks, device pairing, remote control, routines, and settings in light and dark mode.">
+<meta property="og:url" content="https://hub.duonguyen.site/screens">
+<meta property="og:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hub connects a phone and computer in one workspace.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hub · All Screens">
+<meta name="twitter:description" content="Browse Hub app screens for phones and desktop: onboarding, AI tasks, device pairing, remote control, routines, and settings in light and dark mode.">
+<meta name="twitter:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta name="twitter:image:alt" content="Hub connects a phone and computer in one workspace.">
+<link rel="canonical" href="https://hub.duonguyen.site/screens">
+<link rel="icon" href="assets/brand/favicon.ico?v=321269163c23" sizes="any">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="assets/brand/site.webmanifest">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)">
+<!-- /Hub search and sharing metadata -->
+<link rel="stylesheet" href="glass.css">
+<script src="motion.js"></script>
+<script src="glass.js"></script>
+<style>
+  body { background: var(--bg); }
+  .page { padding: 100px 48px 120px; max-width: 1800px; margin: 0 auto; }
+  .topbar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 10px 0 18px; border-radius: 999px; }
+  .topbar .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--font); }
+  .topbar .lbl { font: 600 12px/1 var(--font); color: var(--fg-2); white-space: nowrap; }
+  .screens { display: flex; flex-wrap: wrap; gap: 64px 48px; margin-top: 32px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 22px; font: 600 15px/1.3 var(--font); }
+  figcaption span { display: block; font: 400 13px/1.35 var(--font); color: var(--fg-2); margin-top: 3px; max-width: 390px; }
+  .sbar-i { display: flex; gap: 5px; align-items: center; }
+  .sbar-i svg.i { width: 17px; height: 17px; }
+  .bubble-me { align-self: flex-end; max-width: 78%; background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 20px 20px 6px 20px; font-size: 16px; }
+  .bubble-ai { max-width: 86%; padding: 12px 14px; border-radius: 20px 20px 20px 6px; font-size: 15px; }
+  .feed-post { background: var(--bg-elev); border-radius: 18px; padding: 12px; margin-bottom: 12px; }
+  .feed-post .ph { height: 210px; border-radius: 12px; margin-top: 10px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+  .qr { width: 196px; height: 196px; display: grid; grid-template-columns: repeat(21, 1fr); gap: 0; padding: 14px; background: #fff; border-radius: 22px; }
+  .qr i { background: #0a0c14; border-radius: 1.5px; }
+  .qr i.o { background: transparent; }
+  .code { display: flex; gap: 8px; justify-content: center; }
+  .code b { width: 42px; height: 52px; border-radius: 14px; background: var(--fill); display: grid; place-items: center; font: 650 24px/1 var(--font); }
+  .mini-desktop { position: absolute; background: linear-gradient(135deg,#334a8c,#7b3f9e 50%,#1b8a7a); }
+  .win { position: absolute; background: rgba(255,255,255,.92); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.3); overflow: hidden; }
+  .win .tb { height: 16px; background: #eceff4; display: flex; gap: 4px; align-items: center; padding: 0 6px; }
+  .win .tb i { width: 6px; height: 6px; border-radius: 50%; background: #ccd; }
+  .lines i { display: block; height: 6px; border-radius: 3px; background: #d6dae4; margin: 7px 8px; }
+  .sidebar { position: absolute; top: 12px; left: 12px; bottom: 12px; width: 232px; border-radius: 26px; padding: 18px 12px; z-index: 10; }
+  .side-i { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 14px; font: 500 15px/1 var(--font); color: var(--fg); }
+  .side-i.on { background: var(--fill-strong); color: var(--accent); }
+  .tile-stream { border-radius: 22px; overflow: hidden; position: relative; background: #000; }
+  .tile-label { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; font: 600 12px/1 var(--font); color: #fff; }
+  .term { font: 500 11px/1.6 var(--mono); color: #b9f6ca; padding: 14px; }
+  .term .d { color: #7fa7ff; }
+  .meter { height: 8px; border-radius: 4px; background: var(--fill-strong); overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--agent)); }
+
+  @media (max-width: 700px) {
+    .topbar { position: relative; top: auto; left: auto; right: auto; transform: none; z-index: 100; width: auto; max-width: none; height: auto; min-height: 0; box-sizing: border-box; flex-wrap: wrap; justify-content: flex-start; overflow: visible; padding: 16px; margin: 14px 16px 0; gap: 12px; border-radius: 24px; }
+    .topbar > * { flex: 0 0 auto; }
+    .topbar .brand { flex: 1 0 100%; margin-right: 0; font-size: 18px; }
+    .topbar .lbl { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; }
+    .topbar .seg { flex: 0 1 auto; min-width: 0; }
+    .topbar input[type="range"] { width: 116px !important; max-width: none; }
+    .page { max-width: none; padding: 20px 16px 120px; }
+  }
+</style>
+<link rel="stylesheet" href="motion.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hub.duonguyen.site/#organization","name":"Hub","url":"https://hub.duonguyen.site/","logo":{"@type":"ImageObject","url":"https://hub.duonguyen.site/icons/icon-512.png","width":512,"height":512},"slogan":"Your AI, on every device."},{"@type":"WebSite","@id":"https://hub.duonguyen.site/#website","name":"Hub","alternateName":"Hub AI","url":"https://hub.duonguyen.site/","description":"Meet Hub, your AI assistant across phones and computers. Explore the demo, follow the roadmap, and join the waitlist for early access.","inLanguage":"en","publisher":{"@id":"https://hub.duonguyen.site/#organization"}},{"@type":"WebPage","@id":"https://hub.duonguyen.site/screens#webpage","url":"https://hub.duonguyen.site/screens","name":"Hub · All Screens","description":"Browse Hub app screens for phones and desktop: onboarding, AI tasks, device pairing, remote control, routines, and settings in light and dark mode.","inLanguage":"en","isPartOf":{"@id":"https://hub.duonguyen.site/#website"},"about":{"@id":"https://hub.duonguyen.site/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://hub.duonguyen.site/og/overview.png","width":1200,"height":630},"breadcrumb":{"@id":"https://hub.duonguyen.site/screens#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://hub.duonguyen.site/screens#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Hub","item":"https://hub.duonguyen.site/"},{"@type":"ListItem","position":2,"name":"Design overview","item":"https://hub.duonguyen.site/index"},{"@type":"ListItem","position":3,"name":"All Screens","item":"https://hub.duonguyen.site/screens"}]}]}</script>
+<script id="microsoft-clarity" src="clarity.js" defer></script>
+</head>
+<body>
+
+<div class="motion-header-slot">
+<div class="topbar glass float">
+  <div class="brand"><div class="orb sm"></div>Hub Screens</div>
+  <div class="tool-control"><span class="lbl">Theme</span><div class="seg glass" style="height:36px"><span class="on press" data-set-theme="light">Light</span><span class="press" data-set-theme="dark">Dark</span></div></div>
+  <div class="tool-control"><span class="lbl">Tier</span><div class="seg glass" style="height:36px"><span class="on press" data-set-tier="full">Full</span><span class="press" data-set-tier="lite">Lite</span><span class="press" data-set-tier="solid">Solid</span></div></div>
+  <div class="tool-control"><span class="lbl">Clear ↔ Tinted</span><input class="glass-range" style="width:130px" type="range" min="0" max="100" value="35" data-translucency></div>
+</div>
+</div>
+
+<div class="page">
+  <h1 class="t-large" style="margin:0">All screens</h1>
+  <p class="fg2" style="max-width:820px">Phone (compact) screens for Android and iOS, plus the desktop (expanded) layout for Windows, macOS and Linux. Same components everywhere; only layout adapts. Numbers match the screen IDs used in the SRS and Figma file.</p>
+
+  <div class="screens">
+
+  <!-- ============ S01 Onboarding ============ -->
+  <figure>
+    <div class="phone aurora">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="abs" style="top:170px;left:0;right:0;display:grid;justify-items:center">
+        <div class="orb xl"></div>
+      </div>
+      <div class="abs" style="top:380px;left:28px;right:28px;text-align:center">
+        <div class="t-large">Your AI,<br>on every device</div>
+        <p class="t-call fg2 mt3">Hub calls, messages, opens apps and runs tasks for you, and lets any of your devices control the others.</p>
+      </div>
+      <div class="abs" style="bottom:118px;left:0;right:0" >
+        <div class="row-flex" style="justify-content:center;gap:6px"><span class="dot" style="background:var(--fg)"></span><span class="dot"></span><span class="dot"></span></div>
+      </div>
+      <div class="abs col" style="bottom:38px;left:24px;right:24px">
+        <button class="btn lg block glass tint press">Get started</button>
+        <button class="btn lg block glass press">I already use Hub</button>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S01 · Onboarding<span>Aurora wallpaper + agent orb. One tinted primary action.</span></figcaption>
+  </figure>
+
+  <!-- ============ S02 Enable phone control ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0"><button class="icon-btn glass press"><i data-i="left"></i></button><div class="title"></div><span class="t-foot fg2" style="padding-right:8px">2 of 4</span></div>
+      <div class="abs" style="top:118px;left:16px;right:16px">
+        <div class="t-title1">Enable phone control</div>
+        <p class="t-sub fg2 mt2">One-time setup. Hub uses Android's Wireless debugging to tap and type for you. No root, no PC.</p>
+        <div class="card mt4"><div class="steps">
+          <div class="step"><div class="st">Turn on Developer options</div><div class="sd">Settings › About phone › tap Build number 7×</div></div>
+          <div class="step now"><div class="st">Turn on Wireless debugging</div><div class="sd">Developer options › Wireless debugging</div></div>
+          <div class="step todo"><div class="st">Pair with pairing code</div><div class="sd">Hub reads the code from the notification</div></div>
+        </div></div>
+        <div class="card mt3 row-flex" style="gap:12px"><i data-i="shieldCheck" style="color:var(--success)"></i><div class="t-foot fg2">Control stays on this phone. Every send, pay or delete still asks you first.</div></div>
+      </div>
+      <div class="sheet glass thick abs" style="left:0;right:0;bottom:0;padding-bottom:34px">
+        <div class="grabber"></div>
+        <div class="t-head">Pairing code</div>
+        <div class="code mt3"><b>4</b><b>8</b><b>1</b><b>9</b><b>0</b><b>6</b></div>
+        <div class="row-flex mt4"><button class="btn glass grow press"><i data-i="settings" class="sm"></i>Open settings</button><button class="btn glass tint grow press">Pair</button></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S02 · Enable phone control<span>Guided Wireless-debugging self-pairing for the privileged server (ADR-0002).</span></figcaption>
+  </figure>
+
+  <!-- ============ S03 Home ============ -->
+  <figure>
+    <div class="phone">
+      <div class="abs aurora soft" style="inset:0 0 auto 0;height:330px"></div>
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="scroll">
+        <div class="row-flex" style="justify-content:space-between;margin-top:6px">
+          <div><div class="t-foot fg2">Saturday, 21 Nov</div><div class="t-large">Chào Dương</div></div>
+          <div class="orb" style="width:48px;height:48px"></div>
+        </div>
+        <div class="row-flex wrap mt4" style="gap:8px">
+          <span class="chip glass press"><i data-i="phone"></i>Call Mom</span>
+          <span class="chip glass press"><i data-i="send"></i>Telegram Minh</span>
+          <span class="chip glass press"><i data-i="bag"></i>Check orders</span>
+          <span class="chip glass press"><i data-i="bell"></i>Summarize notifications</span>
+        </div>
+        <div class="section-h" style="margin-left:4px">Running</div>
+        <div class="card task"><div class="thumb"></div><div><div class="t-head">Check Shopee orders</div><div class="t-foot fg2">Background · 18 s</div><div class="progress" style="--v:64%"><i></i></div></div><button class="icon-btn glass press"><i data-i="stop" class="sm"></i></button></div>
+        <div class="section-h" style="margin-left:4px">Devices</div>
+        <div class="row-flex" style="gap:10px">
+          <div class="card grow" style="padding:14px"><i data-i="laptop"></i><div class="t-head mt2">MacBook</div><div class="t-cap fg2 row-flex" style="gap:5px;margin-top:3px"><span class="dot on"></span>Online</div></div>
+          <div class="card grow" style="padding:14px"><i data-i="smartphone"></i><div class="t-head mt2">Pixel 9</div><div class="t-cap fg2 row-flex" style="gap:5px;margin-top:3px"><span class="dot busy"></span>Task</div></div>
+          <div class="card grow" style="padding:14px"><i data-i="server"></i><div class="t-head mt2">Server</div><div class="t-cap fg2 row-flex" style="gap:5px;margin-top:3px"><span class="dot"></span>Offline</div></div>
+        </div>
+      </div>
+      <div class="cmdbar glass float abs" style="left:16px;right:16px;bottom:96px;z-index:11"><button class="icon-btn sm" style="background:none"><i data-i="mic"></i></button><div class="input">Ask Hub to do anything…</div><button class="send"><i data-i="up" class="sm"></i></button></div>
+      <nav class="tabbar glass float">
+        <div class="tab on"><i data-i="home"></i>Home</div><div class="tab"><i data-i="devices"></i>Devices</div><div class="tab"><i data-i="tasks"></i>Tasks</div><div class="tab"><i data-i="routines"></i>Routines</div><div class="tab"><i data-i="settings"></i>Settings</div>
+      </nav>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S03 · Home<span>Greeting, suggestion chips, running tasks, device strip. Command bar floats above the tab bar in the thumb zone.</span></figcaption>
+  </figure>
+
+  <!-- ============ S04 Agent running ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0;z-index:5"><button class="icon-btn glass press"><i data-i="left"></i></button><div class="title"><span class="pill agent"><span class="dot busy"></span>Acting on Pixel 10</span></div><button class="icon-btn glass press"><i data-i="more"></i></button></div>
+      <div class="abs col" style="top:122px;left:16px;right:16px;gap:10px">
+        <div class="bubble-me">Mở Telegram và gọi cho Minh</div>
+        <div class="bubble-ai card"><div class="row-flex" style="gap:8px"><div class="orb sm"></div><b class="t-sub">Plan</b><span class="t-cap fg3" style="margin-left:auto">Hub AI · 0.6 s · 2 credits</span></div><div class="t-sub mt2">Open Telegram → find "Minh" → start voice call.</div></div>
+        <div class="card"><div class="steps">
+          <div class="step"><div class="st">Opened Telegram</div><div class="sd">Intent · 0.6 s</div></div>
+          <div class="step ask"><div class="st">2 contacts named Minh</div><div class="sd">You picked Minh Anh</div></div>
+          <div class="step now"><div class="st">Starting voice call</div><div class="sd">Tap "Call" · waiting for answer</div><div class="row-flex" style="gap:8px"><div class="shot" style="background:linear-gradient(#2aabee 0 22%, #f4f6fb 22%)"></div><div class="shot" style="background:linear-gradient(#2aabee 0 22%, #e9eef6 22%)"></div></div></div>
+          <div class="step todo"><div class="st">Done</div></div>
+        </div></div>
+      </div>
+      <div class="cmdbar glass float running abs" style="left:16px;right:16px;bottom:34px"><div class="orb sm" style="margin-left:6px"></div><div class="input filled">Calling Minh Anh · step 3 of 4</div><button class="send" aria-label="Stop"><i data-i="stop" class="sm"></i></button></div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S04 · Agent running<span>Plan, live step timeline with screenshots, Stop in the command bar. Violet = agent.</span></figcaption>
+  </figure>
+
+  <!-- ============ S05 Confirm sheet ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="abs col" style="top:110px;left:16px;right:16px;gap:10px">
+        <div class="bubble-me">Gửi Lan tấm ảnh vừa chụp qua Zalo, nói mình tới trễ 10 phút</div>
+        <div class="card"><div class="steps"><div class="step"><div class="st">Opened Zalo · found Lan Nguyễn</div></div><div class="step"><div class="st">Attached latest photo</div></div><div class="step ask"><div class="st">Waiting for your OK</div></div></div></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="sheet glass thick abs" style="left:0;right:0;bottom:0;z-index:30;padding-bottom:36px">
+        <div class="grabber"></div>
+        <span class="pill danger"><i data-i="shield" class="sm"></i>Sensitive action</span>
+        <div class="t-title2 mt3">Send on Zalo?</div>
+        <div class="list mt3">
+          <div class="row"><div class="avatar" style="background:linear-gradient(135deg,#ffb4a2,#e5989b)"></div><div class="main"><div class="ttl">Lan Nguyễn</div><div class="sub">Zalo · Pixel 10</div></div></div>
+          <div class="row"><div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#7dd3fc,#a78bfa)"></div><div class="main"><div class="ttl">"Mình tới trễ 10 phút nha"</div><div class="sub">+ 1 photo · IMG_2041.jpg</div></div></div>
+        </div>
+        <div class="row-flex mt4"><button class="btn lg glass grow press">Cancel</button><button class="btn lg glass tint grow press">Send</button></div>
+        <div class="t-cap fg3 mt3" style="text-align:center">Always ask before sending · change in Settings › Safety</div>
+      </div>
+      <div class="homebar" style="z-index:60"></div>
+    </div>
+    <figcaption>S05 · Confirm sensitive action<span>Exactly what will happen: who, what, which app, which device. Cancel is never hidden.</span></figcaption>
+  </figure>
+
+  <!-- ============ S06 Background over another app ============ -->
+  <figure>
+    <div class="phone" style="background:#f0f2f5">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="abs" style="top:112px;left:12px;right:12px">
+        <div class="row-flex" style="justify-content:space-between;padding:4px 4px 10px"><b style="font-size:22px;color:#1d4ed8">feed</b><div class="row-flex" style="gap:8px;color:#333"><i data-i="search"></i><i data-i="message"></i></div></div>
+        <div class="feed-post"><div class="row-flex" style="gap:10px"><div class="avatar" style="background:#cbd5e1"></div><div><div class="t-sub" style="font-weight:600">Hội Đà Lạt</div><div class="t-cap fg3">2 h</div></div></div><div class="t-sub mt2">Sáng nay sương mù đẹp quá mọi người ơi</div><div class="ph" style="background:linear-gradient(160deg,#a5b4fc,#f0abfc 50%,#fde68a)"></div></div>
+        <div class="feed-post"><div class="row-flex" style="gap:10px"><div class="avatar" style="background:#fca5a5"></div><div class="t-sub" style="font-weight:600">Minh Anh</div></div><div class="ph" style="height:120px;background:linear-gradient(160deg,#99f6e4,#93c5fd)"></div></div>
+      </div>
+      <!-- toast -->
+      <div class="toast glass float abs" style="top:56px;left:16px;right:16px;z-index:20"><div class="orb sm"></div><span>Checking Shopee in background</span><span class="act">Peek</span></div>
+      <!-- PiP peek -->
+      <div class="glass float abs" style="right:14px;bottom:110px;width:132px;height:236px;border-radius:24px;padding:6px;z-index:20">
+        <div style="border-radius:18px;overflow:hidden;height:180px;background:linear-gradient(#ee4d2d 0 18%, #fff 18%)"><div class="lines" style="padding-top:44px"><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i><i></i></div></div>
+        <div class="row-flex" style="justify-content:space-between;padding:8px 4px 0"><span class="t-cap tnum">0:18 / 0:30</span><span style="width:26px;height:26px;border-radius:50%;background:var(--danger);display:grid;place-items:center;color:#fff"><i data-i="stop" class="sm" style="width:14px;height:14px"></i></span></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S06 · Background task while using another app<span>Task runs on a hidden virtual display. Toast + draggable PiP peek with timer and Stop. User keeps scrolling.</span></figcaption>
+  </figure>
+
+  <!-- ============ S07 Tasks ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="scroll">
+        <div class="row-flex" style="justify-content:space-between;margin-top:6px"><div class="t-large">Tasks</div><button class="icon-btn glass press"><i data-i="plus"></i></button></div>
+        <div class="seg glass mt3" style="width:100%"><span class="on">Running · 2</span><span>Done</span><span>Scheduled</span></div>
+        <div class="card task mt4"><div class="thumb"></div><div><div class="t-head">Check Shopee orders</div><div class="t-foot fg2">Pixel 10 · hidden screen</div><div class="progress" style="--v:64%"><i></i></div></div><button class="icon-btn glass press"><i data-i="stop" class="sm"></i></button></div>
+        <div class="card task mt3"><div class="thumb" style="background:linear-gradient(160deg,#334155,#0f172a)"></div><div><div class="t-head">Back up photos</div><div class="t-foot fg2">home-server · rsync</div><div class="progress" style="--v:28%"><i></i></div></div><button class="icon-btn glass press"><i data-i="stop" class="sm"></i></button></div>
+        <div class="section-h" style="margin-left:4px">Earlier today</div>
+        <div class="list">
+          <div class="row"><div class="tile" style="background:var(--success)"><i data-i="check"></i></div><div class="main"><div class="ttl">Called Minh Anh on Telegram</div><div class="sub">4 steps · 9 s · 6 credits</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+          <div class="row"><div class="tile" style="background:var(--success)"><i data-i="check"></i></div><div class="main"><div class="ttl">Sent photo to Lan on Zalo</div><div class="sub">Confirmed by you · 14 s</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+          <div class="row"><div class="tile" style="background:var(--warning)"><i data-i="hand"></i></div><div class="main"><div class="ttl">Log in to bank app</div><div class="sub">Handed to you · blocked app</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+        </div>
+      </div>
+      <nav class="tabbar glass float"><div class="tab"><i data-i="home"></i>Home</div><div class="tab"><i data-i="devices"></i>Devices</div><div class="tab on"><i data-i="tasks"></i>Tasks</div><div class="tab"><i data-i="routines"></i>Routines</div><div class="tab"><i data-i="settings"></i>Settings</div></nav>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S07 · Tasks<span>Running (with Stop), done, scheduled. Handed-over tasks are amber.</span></figcaption>
+  </figure>
+
+  <!-- ============ S08 Devices ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="scroll">
+        <div class="row-flex" style="justify-content:space-between;margin-top:6px"><div class="t-large">Devices</div><button class="icon-btn glass tint press"><i data-i="plus"></i></button></div>
+        <div class="section-h" style="margin-left:4px">This phone</div>
+        <div class="card device"><div class="pic"><i data-i="smartphone"></i></div><div><div class="name">Pixel 10</div><div class="meta"><span class="dot on"></span>Control ready · Android 17</div></div><span class="pill ok">You</span></div>
+        <div class="section-h" style="margin-left:4px">Online · 3</div>
+        <div class="col" style="gap:10px">
+          <div class="card device"><div class="pic"><i data-i="laptop"></i></div><div><div class="name">MacBook Pro</div><div class="meta"><span class="dot on"></span>macOS 15 · LAN · 12 ms</div></div><button class="icon-btn glass press"><i data-i="eye" class="sm"></i></button></div>
+          <div class="card device"><div class="pic"><i data-i="smartphone"></i></div><div><div class="name">Galaxy S26 (spare)</div><div class="meta"><span class="dot busy"></span>Running task · 64%</div></div><button class="icon-btn glass press"><i data-i="eye" class="sm"></i></button></div>
+          <div class="card device"><div class="pic"><i data-i="monitor"></i></div><div><div class="name">Office PC</div><div class="meta"><span class="dot on"></span>Windows 11 · relay</div></div><button class="icon-btn glass press"><i data-i="eye" class="sm"></i></button></div>
+        </div>
+        <div class="section-h" style="margin-left:4px">Offline</div>
+        <div class="card device"><div class="pic"><i data-i="server"></i></div><div><div class="name">home-server</div><div class="meta"><span class="dot"></span>Ubuntu · 3 h ago</div></div><button class="icon-btn glass press"><i data-i="more"></i></button></div>
+      </div>
+      <nav class="tabbar glass float"><div class="tab"><i data-i="home"></i>Home</div><div class="tab on"><i data-i="devices"></i>Devices</div><div class="tab"><i data-i="tasks"></i>Tasks</div><div class="tab"><i data-i="routines"></i>Routines</div><div class="tab"><i data-i="settings"></i>Settings</div></nav>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S08 · Devices<span>All paired devices with live state and one-tap view. Add = tinted.</span></figcaption>
+  </figure>
+
+  <!-- ============ S09 Pair device ============ -->
+  <figure>
+    <div class="phone aurora">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0"><button class="icon-btn glass press"><i data-i="x"></i></button><div class="title">Pair a device</div><div style="width:44px"></div></div>
+      <div class="abs" style="top:130px;left:16px;right:16px;display:grid;justify-items:center;text-align:center">
+        <div class="glass thick" style="border-radius:34px;padding:18px">
+          <div class="qr" id="qr"></div>
+        </div>
+        <p class="t-sub fg2 mt4" style="max-width:300px">Scan with Hub on your other device, or enter this code. Expires in <b class="tnum">04:52</b>.</p>
+        <div class="code mt3"><b>7</b><b>3</b><b>0</b><b>5</b><b>2</b><b>8</b></div>
+        <div class="seg glass mt6" style="width:100%"><span class="on">Show code</span><span>Scan</span><span>Enter code</span></div>
+        <div class="card mt4 row-flex" style="width:100%;gap:12px;text-align:left"><i data-i="lock" style="color:var(--accent)"></i><div class="t-foot fg2">Devices exchange keys directly. The relay only sees encrypted data.</div></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S09 · Pair device<span>QR + 6-digit code, both sides confirm. End-to-end keys pinned at pairing.</span></figcaption>
+  </figure>
+
+  <!-- ============ S10 Remote control ============ -->
+  <figure>
+    <div class="phone" style="background:#000">
+      <div class="statusbar" style="color:#fff"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <!-- remote desktop stream, letterboxed -->
+      <div class="mini-desktop" style="left:0;right:0;top:250px;height:240px">
+        <div class="win" style="left:30px;top:22px;width:210px;height:150px"><div class="tb"><i></i><i></i><i></i></div><div class="lines"><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i><i></i></div></div>
+        <div class="win" style="left:170px;top:70px;width:190px;height:140px"><div class="tb"><i></i><i></i><i></i></div><div class="lines"><i style="width:40%"></i><i></i><i></i><i style="width:80%"></i></div></div>
+        <div style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%);height:16px;width:160px;border-radius:6px;background:rgba(255,255,255,.35)"></div>
+        <div style="position:absolute;left:236px;top:118px;width:0;height:0;border-left:7px solid #fff;border-top:5px solid transparent;border-bottom:12px solid transparent;transform:rotate(-20deg);filter:drop-shadow(0 1px 1px #000)"></div>
+      </div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0;z-index:5">
+        <button class="icon-btn glass media press"><i data-i="left"></i></button>
+        <div class="grow" style="text-align:center;color:#fff"><div class="t-head">Office PC</div><div class="t-cap" style="opacity:.7">Windows 11 · 1080p · 38 ms</div></div>
+        <button class="icon-btn glass media press"><i data-i="maximize" class="sm"></i></button>
+      </div>
+      <div class="abs t-cap" style="top:520px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55)">Drag to move pointer · tap to click · two fingers to scroll</div>
+      <div class="abs" style="left:0;right:0;bottom:0;height:180px;background:linear-gradient(transparent,rgba(0,0,0,.6))"></div>
+      <div class="dock glass media abs" style="left:16px;right:16px;bottom:40px;justify-content:space-between;z-index:5">
+        <button class="icon-btn"><i data-i="keyboard" class="sm"></i></button>
+        <button class="icon-btn"><i data-i="clipboard" class="sm"></i></button>
+        <button class="icon-btn"><i data-i="download" class="sm"></i></button>
+        <button class="icon-btn"><i data-i="hd" class="sm"></i></button>
+        <button class="icon-btn"><i data-i="sparkles" class="sm"></i></button>
+        <span class="div"></span>
+        <button class="icon-btn" style="color:#ff6b78"><i data-i="power" class="sm"></i></button>
+      </div>
+      <div class="homebar" style="background:#fff"></div>
+    </div>
+    <figcaption>S10 · Remote control (phone → PC)<span>Clear glass over the stream with a scrim. Trackpad gestures, keyboard, clipboard, file, quality, ask agent, end.</span></figcaption>
+  </figure>
+
+  <!-- ============ S11 AI models ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0;z-index:5"><button class="icon-btn glass press"><i data-i="left"></i></button><div class="title">AI models</div><button class="icon-btn glass press"><i data-i="plus"></i></button></div>
+      <div class="scroll" style="padding-top:116px">
+        <div class="list"><div class="row"><div class="tile" style="background:var(--accent-teal)"><i data-i="lock"></i></div><div class="main"><div class="ttl">Use only my providers</div><div class="sub">Pro · turn off Hub AI for this account</div></div><div class="toggle"></div></div></div>
+        <div class="section-h">Who does what</div>
+        <div class="list">
+          <div class="row"><div class="tile" style="background:var(--accent-teal)"><i data-i="cpu"></i></div><div class="main"><div class="ttl">Understand commands</div><div class="sub">Hub AI · fast model · ~1 credit</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+          <div class="row"><div class="tile" style="background:var(--agent)"><i data-i="eye"></i></div><div class="main"><div class="ttl">See & plan on screen</div><div class="sub">Hub AI vision · fallback: my OpenAI key</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+          <div class="row"><div class="tile" style="background:var(--accent-orange)"><i data-i="layers"></i></div><div class="main"><div class="ttl">Summarize</div><div class="sub">Hub AI · fast model</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+        </div>
+        <div class="section-h">Providers</div>
+        <div class="list">
+          <div class="row"><div class="tile" style="background:#111"><i data-i="sparkles"></i></div><div class="main"><div class="ttl">OpenAI</div><div class="sub">API key · 3 models</div></div><div class="acc"><span class="dot on"></span></div></div>
+          <div class="row"><div class="tile" style="background:#d97757"><i data-i="sparkles"></i></div><div class="main"><div class="ttl">Anthropic</div><div class="sub">API key</div></div><div class="acc"><span class="dot on"></span></div></div>
+          <div class="row"><div class="tile" style="background:#5b8cff"><i data-i="server"></i></div><div class="main"><div class="ttl">LM Studio · MacBook</div><div class="sub">http://macbook.local:1234/v1</div></div><div class="acc"><span class="dot on"></span></div></div>
+        </div>
+        <div class="card mt4"><div class="row-flex" style="justify-content:space-between"><b class="t-sub">Hub AI credits</b><span class="t-sub tnum">2,140 / 3,000</span></div><div class="meter mt2"><i style="width:71%"></i></div><div class="t-cap fg3 mt2">Your own providers (Pro) never use credits.</div></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S11 · AI models<span>Hub AI models per role (from your plan), your own providers on Pro, transparent credit use.</span></figcaption>
+  </figure>
+
+  <!-- ============ S12 Add provider ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="scrim" style="background:rgba(10,12,20,.12)"></div>
+      <div class="sheet glass thick abs" style="left:0;right:0;top:64px;bottom:0;z-index:30">
+        <div class="grabber"></div>
+        <div class="row-flex" style="justify-content:space-between"><button class="btn plain" style="padding:0">Cancel</button><b class="t-head">Add provider</b><button class="btn plain" style="padding:0;font-weight:700">Save</button></div>
+        <div class="row-flex wrap mt4" style="gap:8px">
+          <span class="chip glass tint">OpenAI-compatible</span><span class="chip glass">Anthropic</span><span class="chip glass">Gemini</span><span class="chip glass">Ollama</span><span class="chip glass">Sign in…</span>
+        </div>
+        <label class="field-label">Name</label>
+        <div class="field"><span>My vLLM server</span></div>
+        <label class="field-label">Base URL</label>
+        <div class="field"><i data-i="link" class="sm fg3"></i><span>https://llm.home.lan/v1</span></div>
+        <label class="field-label">API key</label>
+        <div class="field"><i data-i="key" class="sm fg3"></i><span class="ph">••••••••••••••••</span><span style="margin-left:auto" class="fg3"><i data-i="eye" class="sm"></i></span></div>
+        <label class="field-label">Models found</label>
+        <div class="list"><div class="row"><div class="main"><div class="ttl">qwen3-vl-32b</div><div class="sub">vision · 128k</div></div><div class="toggle on"></div></div><div class="row"><div class="main"><div class="ttl">autoglm-phone-9b</div><div class="sub">phone UI agent</div></div><div class="toggle on"></div></div></div>
+        <div class="row-flex mt4"><span class="pill ok"><i data-i="check" class="sm"></i>Connected · 84 ms</span><button class="btn glass press" style="margin-left:auto"><i data-i="refresh" class="sm"></i>Test again</button></div>
+        <div class="t-cap fg3 mt3">Keys are stored in Android Keystore and never leave this device.</div>
+      </div>
+      <div class="homebar" style="z-index:60"></div>
+    </div>
+    <figcaption>S12 · Add provider (BYOK)<span>Any OpenAI-compatible URL + key, Anthropic, Gemini, Ollama, or an official sign-in where available.</span></figcaption>
+  </figure>
+
+  <!-- ============ S13 Routines ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="scroll">
+        <div class="row-flex" style="justify-content:space-between;margin-top:6px"><div class="t-large">Routines</div><button class="icon-btn glass press"><i data-i="plus"></i></button></div>
+        <div class="col mt4" style="gap:12px">
+          <div class="card"><div class="row-flex"><div class="tile center" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff8a3d,#f0508c);color:#fff"><i data-i="sun"></i></div><div class="grow"><div class="t-head">Morning brief</div><div class="t-foot fg2">Every day 7:00 · Pixel 10</div></div><div class="toggle on"></div></div><div class="row-flex wrap mt3" style="gap:6px"><span class="chip" style="background:var(--fill);height:28px;font-size:12px">Summarize notifications</span><span class="chip" style="background:var(--fill);height:28px;font-size:12px">Weather</span><span class="chip" style="background:var(--fill);height:28px;font-size:12px">Calendar</span></div></div>
+          <div class="card"><div class="row-flex"><div class="tile center" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3d7bff,#8b5cf6);color:#fff"><i data-i="laptop"></i></div><div class="grow"><div class="t-head">Arrive at office</div><div class="t-foot fg2">When Wi-Fi "Office" connects</div></div><div class="toggle on"></div></div><div class="row-flex wrap mt3" style="gap:6px"><span class="chip" style="background:var(--fill);height:28px;font-size:12px">Wake Office PC</span><span class="chip" style="background:var(--fill);height:28px;font-size:12px">Silence phone</span></div></div>
+          <div class="card"><div class="row-flex"><div class="tile center" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#22c55e);color:#fff"><i data-i="server"></i></div><div class="grow"><div class="t-head">Nightly backup</div><div class="t-foot fg2">2:00 · home-server</div></div><div class="toggle"></div></div></div>
+        </div>
+        <div class="card mt4 row-flex" style="gap:12px"><div class="orb sm"></div><div class="t-foot fg2 grow">Tip: after any task, tap <b>Save as routine</b> to reuse it.</div></div>
+      </div>
+      <nav class="tabbar glass float"><div class="tab"><i data-i="home"></i>Home</div><div class="tab"><i data-i="devices"></i>Devices</div><div class="tab"><i data-i="tasks"></i>Tasks</div><div class="tab on"><i data-i="routines"></i>Routines</div><div class="tab"><i data-i="settings"></i>Settings</div></nav>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S13 · Routines<span>Saved multi-step tasks with time, place and device triggers.</span></figcaption>
+  </figure>
+
+  <!-- ============ S14 Activity log ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0;z-index:5"><button class="icon-btn glass press"><i data-i="left"></i></button><div class="title">Activity</div><button class="icon-btn glass press"><i data-i="download" class="sm"></i></button></div>
+      <div class="scroll" style="padding-top:116px">
+        <div class="row-flex wrap" style="gap:8px"><span class="chip glass tint">All</span><span class="chip glass">Agent</span><span class="chip glass">Remote</span><span class="chip glass">Security</span></div>
+        <div class="section-h">Today</div>
+        <div class="card"><div class="steps">
+          <div class="step"><div class="st">Sent photo to Lan on Zalo</div><div class="sd">10:42 · confirmed by you · Pixel 10</div></div>
+          <div class="step" style="--x:0"><div class="st">MacBook viewed this phone</div><div class="sd">10:15 – 10:21 · 6 min · ended by you</div></div>
+          <div class="step ask"><div class="st">Bank app blocked</div><div class="sd">09:58 · finance apps are never automated</div></div>
+          <div class="step"><div class="st">Called Minh Anh on Telegram</div><div class="sd">09:30 · 4 steps</div><div class="row-flex" style="gap:6px"><div class="shot" style="width:48px;height:84px;background:linear-gradient(#2aabee 0 22%, #f4f6fb 22%)"></div><div class="shot" style="width:48px;height:84px;background:linear-gradient(#2aabee 0 22%, #e9eef6 22%)"></div><div class="shot" style="width:48px;height:84px;background:linear-gradient(#22c55e 0 100%)"></div></div></div>
+          <div class="step"><div class="st">Paired Office PC</div><div class="sd">08:12 · keys verified</div></div>
+        </div></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S14 · Activity log<span>Everything Hub did, with screenshots. Encrypted on device, exportable.</span></figcaption>
+  </figure>
+
+  <!-- ============ S15 Settings · Appearance & Safety ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="scroll">
+        <div class="t-large" style="margin-top:6px">Settings</div>
+        <div class="list mt4">
+          <div class="row" data-go="s16"><div class="tile" style="background:linear-gradient(135deg,#3d7bff,#8b5cf6)"><i data-i="sparkles"></i></div><div class="main"><div class="ttl">Plus plan</div><div class="sub">2,140 of 3,000 AI credits left</div></div><div class="acc">Manage<i data-i="right" class="sm"></i></div></div>
+          <div class="row" data-go="s11"><div class="tile" style="background:var(--accent-teal)"><i data-i="cpu"></i></div><div class="main"><div class="ttl">AI models</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+          <div class="row" data-go="s14"><div class="tile" style="background:var(--accent-orange)"><i data-i="activity"></i></div><div class="main"><div class="ttl">Activity</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+        </div>
+        <div class="section-h">Appearance</div>
+        <div class="list">
+          <div class="row"><div class="main"><div class="ttl">Theme</div></div><div class="seg glass" style="height:34px"><span>Light</span><span class="on">Auto</span><span>Dark</span></div></div>
+          <div class="row" style="display:block"><div class="row-flex" style="justify-content:space-between"><div class="ttl">Glass</div><span class="t-foot fg2">Clear ↔ Tinted</span></div><div class="slider mt2" style="--v:35%"><div class="track"><i></i></div><div class="thumb"></div></div></div>
+          <div class="row"><div class="main"><div class="ttl">Glass quality</div><div class="sub">Auto picks Lite when the phone is busy</div></div><div class="acc">Auto<i data-i="right" class="sm"></i></div></div>
+        </div>
+        <div class="section-h">Safety</div>
+        <div class="list">
+          <div class="row"><div class="tile" style="background:var(--danger)"><i data-i="shield"></i></div><div class="main"><div class="ttl">Ask before send, pay, delete</div></div><div class="toggle on"></div></div>
+          <div class="row"><div class="tile" style="background:var(--accent)"><i data-i="lock"></i></div><div class="main"><div class="ttl">Face/fingerprint for remote</div></div><div class="toggle on"></div></div>
+          <div class="row"><div class="tile" style="background:#111"><i data-i="power"></i></div><div class="main"><div class="ttl">Kill switch</div><div class="sub">Hold both volume keys 2 s</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+          
+        </div>
+      </div>
+      <nav class="tabbar glass float"><div class="tab"><i data-i="home"></i>Home</div><div class="tab"><i data-i="devices"></i>Devices</div><div class="tab"><i data-i="tasks"></i>Tasks</div><div class="tab"><i data-i="routines"></i>Routines</div><div class="tab on"><i data-i="settings"></i>Settings</div></nav>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S15 · Settings (appearance + safety)<span>iOS 27-style translucency slider, glass quality tier, accent; safety defaults on.</span></figcaption>
+  </figure>
+
+  <!-- ============ S16 Plan & credits ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="toolbar abs" style="top:52px;left:0;right:0;z-index:5"><button class="icon-btn glass press" data-go="back"><i data-i="left"></i></button><div class="title">Plan &amp; credits</div><div style="width:44px"></div></div>
+      <div class="scroll" style="padding-top:116px">
+        <div class="glass thick" style="border-radius:30px;padding:20px">
+          <div class="row-flex" style="justify-content:space-between"><span class="pill agent">Plus · monthly</span><span class="t-foot fg2">Renews 21 Dec</span></div>
+          <div class="t-title1 mt3 tnum">2,140 <span class="t-call fg2">/ 3,000 credits</span></div>
+          <div class="meter mt3"><i style="width:71%"></i></div>
+          <div class="row-flex mt4" style="gap:10px"><button class="btn glass grow press" data-go="s17">Top up</button><button class="btn glass tint grow press" data-go="s17">Upgrade</button></div>
+        </div>
+        <div class="section-h">Your limits</div>
+        <div class="list">
+          <div class="row"><div class="main"><div class="ttl">Devices</div></div><div class="acc tnum">4 of 5</div></div>
+          <div class="row"><div class="main"><div class="ttl">Background tasks</div></div><div class="acc tnum">2 at a time</div></div>
+          <div class="row"><div class="main"><div class="ttl">Remote screen</div></div><div class="acc">1080p30</div></div>
+          <div class="row"><div class="main"><div class="ttl">Routines</div></div><div class="acc tnum">7 of 20</div></div>
+          <div class="row"><div class="main"><div class="ttl">Bring your own AI</div><div class="sub">Available on Pro</div></div><div class="acc"><i data-i="lock" class="sm"></i></div></div>
+        </div>
+        <div class="section-h">Add-ons</div>
+        <div class="list">
+          <div class="row"><div class="tile" style="background:var(--accent)"><i data-i="smartphone"></i></div><div class="main"><div class="ttl">+1 device slot</div></div><div class="acc">$1/mo</div></div>
+          <div class="row"><div class="tile" style="background:var(--agent)"><i data-i="layers"></i></div><div class="main"><div class="ttl">+1 background slot</div></div><div class="acc">$2/mo</div></div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+    <figcaption>S16 · Plan &amp; credits<span>Current plan, credit meter, limits, add-ons. Data comes from the entitlement token.</span></figcaption>
+  </figure>
+
+  <!-- ============ S17 Limit reached / upgrade ============ -->
+  <figure>
+    <div class="phone aurora soft">
+      <div class="statusbar"><span>9:41</span><span class="sbar-i"><i data-i="wifi"></i><i data-i="battery"></i></span></div><div class="island"></div>
+      <div class="abs col" style="top:110px;left:16px;right:16px;gap:10px">
+        <div class="bubble-me">Chạy nền Shopee và YouTube cùng lúc</div>
+        <div class="card"><div class="steps"><div class="step"><div class="st">Shopee running in background</div></div><div class="step ask"><div class="st">Background limit reached (1 of 1)</div></div></div></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="sheet glass thick abs" style="left:0;right:0;bottom:0;z-index:30;padding-bottom:34px">
+        <div class="grabber"></div>
+        <div class="row-flex"><div class="orb sm"></div><b class="t-head">Need more room?</b></div>
+        <p class="t-sub fg2 mt2">Your Go plan runs 1 background task at a time. Your task is saved.</p>
+        <div class="list mt3">
+          <div class="row"><div class="tile" style="background:var(--agent)"><i data-i="layers"></i></div><div class="main"><div class="ttl">Add 1 background slot</div><div class="sub">$2 / month · cancel anytime</div></div><div class="acc"><span class="pill ok">Fastest</span></div></div>
+          <div class="row"><div class="tile" style="background:linear-gradient(135deg,#3d7bff,#8b5cf6)"><i data-i="sparkles"></i></div><div class="main"><div class="ttl">Upgrade to Plus</div><div class="sub">2 background · 5 devices · 3,000 credits · Pricing at launch</div></div></div>
+          <div class="row"><div class="tile" style="background:var(--accent-orange)"><i data-i="zap"></i></div><div class="main"><div class="ttl">Top up 1,000 AI credits</div><div class="sub">Pricing at launch · rolls over 12 months</div></div></div>
+        </div>
+        <div class="row-flex mt4"><button class="btn lg glass grow press" data-go="back">Not now</button><button class="btn lg glass tint grow press" data-go="s16">Continue</button></div>
+      </div>
+      <div class="homebar" style="z-index:60"></div>
+    </div>
+    <figcaption>S17 · Limit reached (upsell)<span>Never a dead end: add-on, upgrade or top-up. The task is kept and resumes after purchase.</span></figcaption>
+  </figure>
+
+  <!-- ============ D01 Desktop ============ -->
+  <figure style="flex-basis:100%">
+    <div class="desktop aurora soft">
+      <aside class="sidebar glass">
+        <div class="row-flex" style="padding:4px 10px 18px;gap:10px"><div class="orb sm"></div><b style="font-size:18px">Hub</b></div>
+        <div class="side-i"><i data-i="home" class="sm"></i>Home</div>
+        <div class="side-i on"><i data-i="devices" class="sm"></i>Devices</div>
+        <div class="side-i"><i data-i="tasks" class="sm"></i>Tasks</div>
+        <div class="side-i"><i data-i="routines" class="sm"></i>Routines</div>
+        <div class="side-i"><i data-i="activity" class="sm"></i>Activity</div>
+        <div class="side-i"><i data-i="cpu" class="sm"></i>AI models</div>
+        <div class="side-i"><i data-i="settings" class="sm"></i>Settings</div>
+        <div class="section-h" style="margin:22px 12px 8px">Devices</div>
+        <div class="side-i"><span class="dot on"></span>Pixel 10</div>
+        <div class="side-i"><span class="dot busy"></span>Galaxy S26</div>
+        <div class="side-i"><span class="dot on"></span>Office PC</div>
+        <div class="side-i"><span class="dot"></span>home-server</div>
+      </aside>
+
+      <main class="abs" style="left:262px;right:372px;top:12px;bottom:12px">
+        <div class="row-flex" style="height:56px;padding:0 6px">
+          <div class="t-title2 grow">Devices</div>
+          <div class="seg glass" style="height:36px"><span class="on">Grid</span><span>Focus</span></div>
+          <button class="icon-btn glass press"><i data-i="plus"></i></button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:14px;height:560px;margin-top:8px">
+          <div class="tile-stream" style="background:linear-gradient(#f0f2f5 0 100%)">
+            <div style="position:absolute;inset:14px 14px 56px;border-radius:14px;background:linear-gradient(160deg,#a5b4fc,#f0abfc 50%,#fde68a)"></div>
+            <div class="tile-label glass clear" style="color:var(--fg)"><span class="dot on"></span>Pixel 10</div>
+          </div>
+          <div class="tile-stream" style="background:linear-gradient(#ee4d2d 0 16%, #fff 16%)">
+            <div class="lines" style="padding-top:110px"><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i><i></i><i style="width:80%"></i></div>
+            <div class="abs pill agent" style="top:12px;right:12px;background:rgba(139,92,246,.9);color:#fff"><span class="dot" style="background:#fff"></span>Agent · 64%</div>
+            <div class="tile-label glass clear" style="color:var(--fg)"><span class="dot busy"></span>Galaxy S26</div>
+          </div>
+          <div style="display:grid;grid-template-rows:1fr 1fr;gap:14px">
+            <div class="tile-stream" style="background:linear-gradient(135deg,#334a8c,#7b3f9e 50%,#1b8a7a)">
+              <div class="win" style="left:24px;top:22px;width:240px;height:150px"><div class="tb"><i></i><i></i><i></i></div><div class="lines"><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div></div>
+              <div class="win" style="left:200px;top:60px;width:200px;height:130px"><div class="tb"><i></i><i></i><i></i></div><div class="lines"><i style="width:40%"></i><i></i><i></i></div></div>
+              <div class="tile-label glass media"><span class="dot on"></span>Office PC</div>
+            </div>
+            <div class="tile-stream" style="background:#0b0f19">
+              <div class="term"><span class="d">dương@home-server</span>:~$ hub-node status<br>● hub-node.service · active (running)<br>models: qwen3-vl-32b (vLLM) · autoglm-phone-9b<br>gpu: RTX 5090 · 21.4 / 32 GB<br><span class="d">dương@home-server</span>:~$ ▍</div>
+              <div class="tile-label glass media"><span class="dot"></span>home-server · shell</div>
+            </div>
+          </div>
+        </div>
+        <div class="cmdbar glass float" style="margin-top:16px"><button class="icon-btn sm" style="background:none"><i data-i="mic"></i></button><div class="input">Ask Hub… e.g. "On all phones, open YouTube and play lo-fi"</div><span class="chip" style="background:var(--fill);height:28px;font-size:12px"><i data-i="grid"></i>All devices</span><button class="send"><i data-i="up" class="sm"></i></button></div>
+      </main>
+
+      <aside class="glass thick abs" style="right:12px;top:12px;bottom:12px;width:348px;border-radius:26px;padding:18px;z-index:10">
+        <div class="row-flex"><div class="orb sm"></div><b class="t-head grow">Agent</b><span class="pill agent"><span class="dot busy"></span>1 running</span></div>
+        <div class="col mt4" style="gap:10px">
+          <div class="bubble-me" style="font-size:14px">Trên Galaxy, kiểm tra đơn Shopee và tóm tắt</div>
+          <div class="card" style="padding:14px"><div class="steps">
+            <div class="step"><div class="st" style="font-size:14px">Opened Shopee on hidden screen</div></div>
+            <div class="step"><div class="st" style="font-size:14px">Went to My purchases</div></div>
+            <div class="step now"><div class="st" style="font-size:14px">Reading 3 orders</div><div class="sd">Vision · home-server</div></div>
+            <div class="step todo"><div class="st" style="font-size:14px">Summarize</div></div>
+          </div></div>
+          <div class="card" style="padding:14px"><div class="t-cap fg3">ESTIMATE</div><div class="row-flex mt1" style="justify-content:space-between"><span class="t-sub">Cost</span><b class="t-sub tnum">$0.00 · local</b></div></div>
+        </div>
+        <button class="btn block glass tint danger press abs" style="left:18px;right:18px;bottom:18px;width:auto"><i data-i="stop" class="sm"></i>Stop task</button>
+      </aside>
+    </div>
+    <figcaption>D01 · Desktop (Windows / macOS / Linux)<span>Glass sidebar, live device grid (phones, PC, server shell), agent pane with steps and Stop. Multi-device command bar.</span></figcaption>
+  </figure>
+
+  </div>
+</div>
+
+<script>
+  // deterministic QR-like pattern for S09
+  document.addEventListener('DOMContentLoaded', () => {
+    const q = document.getElementById('qr'); if (!q) return;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const finder = (r, c) => { for (const [fr, fc] of [[0,0],[0,14],[14,0]]) { const y=r-fr, x=c-fc; if (y>=0&&y<7&&x>=0&&x<7) return (y===0||y===6||x===0||x===6||(y>=2&&y<=4&&x>=2&&x<=4)) ? 1 : 0; } return -1; };
+    let h = '';
+    for (let r=0;r<21;r++) for (let c=0;c<21;c++) { const f = finder(r,c); const on = f===-1 ? rnd()>0.52 : f===1; h += `<i class="${on?'':'o'}"></i>`; }
+    q.innerHTML = h;
+  });
+</script>
+</body>
+</html>

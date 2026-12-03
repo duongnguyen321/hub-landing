@@ -1,0 +1,19 @@
+# A dedicated database for this reference app, separate from apps/api.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.local}
+      POSTGRES_DB: hub_design_reference
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - reference-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d hub_design_reference"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  reference-pgdata:

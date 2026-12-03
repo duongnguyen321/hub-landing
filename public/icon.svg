@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hub</title>
+  <defs>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset=".55" stop-color="#b36bff"/>
+      <stop offset="1" stop-color="#2cd4c0"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".28" r=".45">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#orb)"/>
+  <circle cx="32" cy="32" r="30" fill="url(#shine)"/>
+</svg>

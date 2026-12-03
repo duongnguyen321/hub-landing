@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-tier="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub · Design overview</title>
+<!-- Hub search and sharing metadata -->
+<meta name="description" content="Explore the Hub design system: app screens, interactive prototypes, reusable components, design tokens, and accessible Liquid Glass interfaces.">
+<meta name="application-name" content="Hub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hub · Design overview">
+<meta property="og:description" content="Explore the Hub design system: app screens, interactive prototypes, reusable components, design tokens, and accessible Liquid Glass interfaces.">
+<meta property="og:url" content="https://hub.duonguyen.site/index">
+<meta property="og:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hub connects a phone and computer in one workspace.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hub · Design overview">
+<meta name="twitter:description" content="Explore the Hub design system: app screens, interactive prototypes, reusable components, design tokens, and accessible Liquid Glass interfaces.">
+<meta name="twitter:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta name="twitter:image:alt" content="Hub connects a phone and computer in one workspace.">
+<link rel="canonical" href="https://hub.duonguyen.site/index">
+<link rel="icon" href="assets/brand/favicon.ico?v=321269163c23" sizes="any">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="assets/brand/site.webmanifest">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)">
+<!-- /Hub search and sharing metadata -->
+<link rel="stylesheet" href="glass.css">
+<script src="motion.js"></script>
+<script src="glass.js"></script>
+<style>
+  body { min-height: 100vh; }
+  .hero { min-height: 100vh; padding-bottom: 90px; display: grid; place-items: center; padding: 48px 24px; }
+  .panel { width: min(880px, 100%); border-radius: 40px; padding: 44px; }
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
+  .lnk { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 26px; text-decoration: none; color: var(--fg); background: var(--fill); }
+  .lnk:hover { background: var(--fill-strong); }
+  .lnk .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--fg); flex: none; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--agent) 10%, transparent)) !important; border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--spec)); box-shadow: inset 0 1px 0 var(--spec), inset 0 -1px 0 var(--dark-edge), 0 6px 16px color-mix(in srgb, var(--accent) 12%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+  .lnk b { display: block; font-size: 17px; }
+  .lnk span { font-size: 13px; color: var(--fg-2); }
+  @media (max-width: 700px) {
+    .hero { display: block; box-sizing: border-box; padding: 42px 16px 90px; }
+    .links { display: flex; overflow-x: auto; padding: 2px 16px 14px; margin: 28px -16px 0; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+    .lnk { flex: 0 0 min(82vw, 340px); scroll-snap-align: start; }
+    .panel { width: 100%; max-width: 880px; box-sizing: border-box; padding: 24px 18px; margin: 0 auto 80px; }
+    .orb { flex: 0 0 auto; }
+  }
+</style>
+<link rel="stylesheet" href="motion.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hub.duonguyen.site/#organization","name":"Hub","url":"https://hub.duonguyen.site/","logo":{"@type":"ImageObject","url":"https://hub.duonguyen.site/icons/icon-512.png","width":512,"height":512},"slogan":"Your AI, on every device."},{"@type":"WebSite","@id":"https://hub.duonguyen.site/#website","name":"Hub","alternateName":"Hub AI","url":"https://hub.duonguyen.site/","description":"Meet Hub, your AI assistant across phones and computers. Explore the demo, follow the roadmap, and join the waitlist for early access.","inLanguage":"en","publisher":{"@id":"https://hub.duonguyen.site/#organization"}},{"@type":"WebPage","@id":"https://hub.duonguyen.site/index#webpage","url":"https://hub.duonguyen.site/index","name":"Hub · Design overview","description":"Explore the Hub design system: app screens, interactive prototypes, reusable components, design tokens, and accessible Liquid Glass interfaces.","inLanguage":"en","isPartOf":{"@id":"https://hub.duonguyen.site/#website"},"about":{"@id":"https://hub.duonguyen.site/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://hub.duonguyen.site/og/overview.png","width":1200,"height":630},"breadcrumb":{"@id":"https://hub.duonguyen.site/index#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://hub.duonguyen.site/index#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Hub","item":"https://hub.duonguyen.site/"},{"@type":"ListItem","position":2,"name":"Design overview","item":"https://hub.duonguyen.site/index"}]}]}</script>
+<script id="microsoft-clarity" src="clarity.js" defer></script>
+</head>
+<body>
+<div class="hero aurora">
+  <div class="panel glass thick">
+    <div class="row-flex" style="gap:16px"><div class="orb"></div><div><h1 class="t-large" style="margin:0">Hub Design System</h1><div class="t-sub fg2">Liquid Glass on Android, iOS, Windows, macOS and Linux · v0.1 · Nov 2026</div></div></div>
+    <p class="t-call fg2 mt4">Inspired by Apple Liquid Glass as of iOS 27.2: refraction, brighter specular rim, darkened edge, and a clear-to-tinted slider. Built with our own components, icons and the Inter font.</p>
+    <div class="links">
+      <a class="lnk press" href="components.html"><div class="ic" style="background:var(--accent)"><i data-i="layers"></i></div><div><b>Components</b><span>Every shared component and state</span></div></a>
+      <a class="lnk press" href="screens.html"><div class="ic" style="background:var(--agent)"><i data-i="smartphone"></i></div><div><b>Screens</b><span>17 phone screens + desktop layout</span></div></a>
+      <a class="lnk press" href="prototype.html"><div class="ic" style="background:var(--accent-pink)"><i data-i="play"></i></div><div><b>Clickable prototype</b><span>Tap through every screen like the real app</span></div></a>
+      <a class="lnk press" href="rules.html"><div class="ic" style="background:var(--accent-teal)"><i data-i="shieldCheck"></i></div><div><b>Design rules</b><span>Principles, layers, material, motion, a11y</span></div></a>
+      <a class="lnk press" href="tokens.html"><div class="ic" style="background:var(--accent-orange)"><i data-i="sliders"></i></div><div><b>Tokens</b><span>Color, glass, radius, type, motion (JSON)</span></div></a>
+      <a class="lnk press" href="landing.html"><div class="ic" style="background:var(--accent)"><i data-i="globe"></i></div><div><b>Website: Landing</b><span>Waitlist page with the animated hero demo</span></div></a>
+      <a class="lnk press" href="overview.html"><div class="ic" style="background:var(--agent)"><i data-i="devices"></i></div><div><b>Product tour</b><span>Platforms, AI details and roadmap</span></div></a>
+      <a class="lnk press" href="try.html"><div class="ic" style="background:var(--accent-pink)"><i data-i="sparkles"></i></div><div><b>Website: Try it</b><span>Interactive demo with scripted scenarios</span></div></a>
+    </div>
+    <div class="row-flex mt6" style="gap:10px;flex-wrap:wrap">
+      <div class="seg glass" style="height:36px"><span class="on press" data-set-theme="light">Light</span><span class="press" data-set-theme="dark">Dark</span></div>
+      <div class="seg glass" style="height:36px"><span class="on press" data-set-tier="full">Full</span><span class="press" data-set-tier="lite">Lite</span><span class="press" data-set-tier="solid">Solid</span></div>
+      <span class="t-foot fg2">Clear ↔ Tinted</span><input class="glass-range" style="width:160px" type="range" min="0" max="100" value="35" data-translucency>
+    </div>
+  </div>
+</div>
+</body>
+</html>

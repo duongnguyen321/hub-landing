@@ -1,0 +1,39 @@
+{
+  "name": "@hub/design-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "python3 tools/generate.py",
+    "dev": "bun run db:generate && bun run generate && next dev -p 4317",
+    "build": "bun run db:generate && bun run generate && next build",
+    "start": "next start -p 4317",
+    "typecheck": "bun run db:generate && tsc --noEmit",
+    "check": "bun run generate --check",
+    "verify": "bun tools/verify.ts",
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:settings": "bun tools/apply-site-settings.ts",
+    "verify:seo": "bun tools/verify-seo.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "pg": "8.23.1",
+    "nodemailer": "10.6.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "prisma": "7.10.1",
+    "@types/pg": "8.23.1",
+    "@types/nodemailer": "8.0.2",
+    "@types/bun": "1.4.5"
+  }
+}

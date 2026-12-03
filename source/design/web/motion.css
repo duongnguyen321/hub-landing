@@ -1,0 +1,73 @@
+/* Shared interaction motion; static HTML and Next.js use this same stylesheet. */
+html body .motion-selection::before {
+  content: ""; position: absolute; inset: auto; left: 0; top: 0; padding: 0;
+  width: var(--selection-width); height: var(--selection-height);
+  transform: translate3d(var(--selection-x), var(--selection-y), 0);
+  border-radius: 999px; pointer-events: none; z-index: -1;
+  background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+  box-shadow: 0 2px 8px #00000014, inset 0 1px 0 var(--spec);
+  transition: transform 320ms cubic-bezier(.22,.8,.24,1), width 280ms ease, height 280ms ease, background-color 220ms ease;
+}
+html body .motion-selection > .on,
+html body .motion-selection > .current,
+html body .motion-selection > [aria-current="page"],
+html body .motion-selection > [aria-expanded="true"] {
+  background: transparent !important; box-shadow: none;
+}
+html body .tabbar.motion-selection > .tab.on::before { content: none; }
+.motion-selection > :is(button,span,a,.tab) { transition: color 200ms ease, transform 180ms ease; }
+.motion-selection > :is(button,span,a,.tab):active { transform: scale(.96); }
+html .toggle { transition: background-color 240ms ease, box-shadow 240ms ease; }
+html .toggle::after { transition: transform 300ms cubic-bezier(.22,.8,.24,1), background-color 220ms ease; }
+html .nav-theme .i { animation: theme-icon-in 240ms ease both; }
+@keyframes theme-icon-in { from { opacity: .25; transform: rotate(-35deg) scale(.75); } to { opacity: 1; transform: none; } }
+body { transition: background-color 220ms ease, color 220ms ease; }
+
+/* Collapse the entire control area, leaving the original brand as the hit target. */
+html body [data-hub-header] {
+  --header-motion: 400ms;
+  --header-ease: cubic-bezier(.4,0,.2,1);
+  box-sizing: border-box; min-height: 0; overflow: clip; translate: 0 0;
+  transition: width var(--header-motion) var(--header-ease), height var(--header-motion) var(--header-ease), translate var(--header-motion) var(--header-ease), padding var(--header-motion) var(--header-ease), gap var(--header-motion) var(--header-ease), border-radius var(--header-motion) var(--header-ease);
+}
+html body .site-top[data-hub-header] { width: var(--header-expanded-width,min(980px,100%)); height: var(--header-expanded-height,58px); }
+html body .topbar[data-hub-header] { width: var(--header-expanded-width,max-content); height: var(--header-expanded-height,60px); max-width: calc(100vw - 32px); }
+html body [data-hub-header] > .brand {
+  flex-shrink: 0; white-space: nowrap;
+  transition: font-size var(--header-motion) var(--header-ease), gap var(--header-motion) var(--header-ease), margin-right var(--header-motion) var(--header-ease);
+}
+html body [data-hub-header] > .brand .orb { transition: width var(--header-motion) var(--header-ease), height var(--header-motion) var(--header-ease); }
+html body [data-hub-header] > :not(.brand) {
+  min-width: 0; max-width: var(--header-control-width,780px); max-height: var(--header-control-height,80px); visibility: visible; overflow: clip; overflow-clip-margin: 4px; flex-shrink: 0; white-space: nowrap;
+  transition: opacity 240ms ease 60ms, transform var(--header-motion) var(--header-ease), max-width var(--header-motion) var(--header-ease), max-height var(--header-motion) var(--header-ease), padding var(--header-motion) var(--header-ease), visibility 0s;
+}
+html body [data-hub-header] > :is(.links,.tool-control,.tool-swatches) > * { flex-shrink: 0; }
+html body [data-hub-header][data-compact="true"]:not([data-hovered="true"]):not(:has(:focus-visible)) {
+  width: var(--header-compact-width,88px); height: var(--header-compact-height,38px);
+  gap: 0; padding: 8px 10px; translate: 0 -14px; border-radius: 999px;
+}
+html body [data-hub-header][data-compact="true"]:not([data-hovered="true"]):not(:has(:focus-visible)) > .brand { font-size: 14px; gap: 7px; margin-right: 0; }
+html body [data-hub-header][data-compact="true"]:not([data-hovered="true"]):not(:has(:focus-visible)) > .brand .orb { width: 22px; height: 22px; }
+html body [data-hub-header][data-compact="true"]:not([data-hovered="true"]):not(:has(:focus-visible)) > :not(.brand) {
+  max-width: 0; max-height: 0; margin-inline: 0; padding-inline: 0; opacity: 0;
+  visibility: hidden; pointer-events: none; overflow: hidden; transform: translateY(-5px);
+  transition: opacity 180ms ease, transform var(--header-motion) var(--header-ease), max-width var(--header-motion) var(--header-ease), max-height var(--header-motion) var(--header-ease), padding var(--header-motion) var(--header-ease), visibility 0s var(--header-motion);
+}
+html body [data-hub-header][data-measuring], html body [data-hub-header][data-measuring] * { transition: none !important; }
+html body [data-hub-header][data-measuring="expanded"] > :not(.brand) { max-width: none !important; max-height: none !important; }
+.motion-header-slot { height: 0; }
+@media (max-width: 700px) {
+  .motion-header-slot { height: var(--header-slot-height,230px); }
+  html body .topbar[data-hub-header] {
+    position: fixed; top: 14px; left: 50%; right: auto; transform: translateX(-50%);
+    width: var(--header-expanded-width,calc(100vw - 32px)); max-width: calc(100vw - 32px); height: var(--header-expanded-height,auto); max-height: none;
+    margin: 0; padding: 16px; gap: 12px; flex-wrap: wrap; border-radius: 24px;
+  }
+  html body .topbar[data-hub-header] > .brand { flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body [data-hub-header], html body [data-hub-header] > *, html body [data-hub-header] .orb,
+  html body .motion-selection::before, html body .motion-selection > *,
+  html .toggle, html .toggle::after, body { transition-duration: .001ms !important; transition-delay: 0s !important; }
+  html .nav-theme .i { animation: none; }
+}

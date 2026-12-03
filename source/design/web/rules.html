@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-tier="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub · Design Rules</title>
+<!-- Hub search and sharing metadata -->
+<meta name="description" content="Read the Hub interface design principles for layout, color, typography, motion, accessibility, and Liquid Glass materials across phones and computers.">
+<meta name="application-name" content="Hub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hub · Design Rules">
+<meta property="og:description" content="Read the Hub interface design principles for layout, color, typography, motion, accessibility, and Liquid Glass materials across phones and computers.">
+<meta property="og:url" content="https://hub.duonguyen.site/rules">
+<meta property="og:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hub connects a phone and computer in one workspace.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hub · Design Rules">
+<meta name="twitter:description" content="Read the Hub interface design principles for layout, color, typography, motion, accessibility, and Liquid Glass materials across phones and computers.">
+<meta name="twitter:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta name="twitter:image:alt" content="Hub connects a phone and computer in one workspace.">
+<link rel="canonical" href="https://hub.duonguyen.site/rules">
+<link rel="icon" href="assets/brand/favicon.ico?v=321269163c23" sizes="any">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="assets/brand/site.webmanifest">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)">
+<!-- /Hub search and sharing metadata -->
+<link rel="stylesheet" href="glass.css">
+<script src="motion.js"></script>
+<script src="glass.js"></script>
+<style>
+.doc { max-width: 980px; margin: 0 auto; padding: 40px 28px 140px; }
+.doc table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-elev); border-radius: 18px; overflow: hidden; margin: 14px 0 24px; font-size: 14px; }
+.doc th, .doc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--sep); vertical-align: top; }
+.doc th { font-weight: 600; background: var(--fill); }
+.doc h1 { font-size: 34px; letter-spacing: -.6px; } .doc h2 { margin-top: 40px; letter-spacing: -.3px; }
+.doc code { font-family: var(--mono); font-size: 12.5px; background: var(--fill); padding: 2px 6px; border-radius: 6px; }
+.doc pre { background: #0b0f19; color: #c9d4ff; padding: 16px; border-radius: 16px; overflow: auto; }
+.doc pre code { background: none; color: inherit; }
+.doc a { color: var(--accent); }
+.doc li { margin: 4px 0; }
+</style>
+<link rel="stylesheet" href="motion.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hub.duonguyen.site/#organization","name":"Hub","url":"https://hub.duonguyen.site/","logo":{"@type":"ImageObject","url":"https://hub.duonguyen.site/icons/icon-512.png","width":512,"height":512},"slogan":"Your AI, on every device."},{"@type":"WebSite","@id":"https://hub.duonguyen.site/#website","name":"Hub","alternateName":"Hub AI","url":"https://hub.duonguyen.site/","description":"Meet Hub, your AI assistant across phones and computers. Explore the demo, follow the roadmap, and join the waitlist for early access.","inLanguage":"en","publisher":{"@id":"https://hub.duonguyen.site/#organization"}},{"@type":"WebPage","@id":"https://hub.duonguyen.site/rules#webpage","url":"https://hub.duonguyen.site/rules","name":"Hub · Design Rules","description":"Read the Hub interface design principles for layout, color, typography, motion, accessibility, and Liquid Glass materials across phones and computers.","inLanguage":"en","isPartOf":{"@id":"https://hub.duonguyen.site/#website"},"about":{"@id":"https://hub.duonguyen.site/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://hub.duonguyen.site/og/overview.png","width":1200,"height":630},"breadcrumb":{"@id":"https://hub.duonguyen.site/rules#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://hub.duonguyen.site/rules#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Hub","item":"https://hub.duonguyen.site/"},{"@type":"ListItem","position":2,"name":"Design overview","item":"https://hub.duonguyen.site/index"},{"@type":"ListItem","position":3,"name":"Design Rules","item":"https://hub.duonguyen.site/rules"}]}]}</script>
+<script id="microsoft-clarity" src="clarity.js" defer></script>
+</head>
+<body>
+<article class="doc"><h1>Hub Design Rules: Liquid Glass on Every Platform</h1>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>2026-11-21</td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td><a href="tokens.html"><code>design/tokens/tokens.json</code></a></td>
+</tr>
+<tr>
+<td>Living reference</td>
+<td><a href="index.html"><code>design/web/index.html</code></a> (components + all screens)</td>
+</tr>
+<tr>
+<td>Inspiration</td>
+<td>Apple Liquid Glass as of iOS 27.2 (Nov 2026)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These rules apply to <strong>Android, iOS, Windows, macOS and Linux</strong> clients. Compose components in <code>packages/designsystem</code> must match the HTML reference pixel-for-pixel at 1x.</p>
+<hr />
+<h2>0. Reference: what Liquid Glass is in iOS 27</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>iOS 26 (2025)</th>
+<th>iOS 27 refinements (Sep 2026)</th>
+<th>Hub rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material</td>
+<td>Glass that refracts + reflects background, adapts light/dark</td>
+<td>Diffuses complex content more for readability</td>
+<td>Lens refraction at edges, blur in center, vibrancy on labels</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>Specular highlight</td>
+<td><strong>Brighter specular highlights + thin darkened outer edge</strong></td>
+<td>Rim = 1px top-left specular + 1px dark outer edge</td>
+</tr>
+<tr>
+<td>User control</td>
+<td>Clear / Tinted presets (26.1)</td>
+<td><strong>Continuous slider ultra-clear ↔ fully tinted</strong></td>
+<td><code>translucency</code> 0..1 setting, default 0.35</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Reduce Transparency, Increase Contrast</td>
+<td>Same, better adapted</td>
+<td>Solid tier + contrast boost</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>Opt-out key available</td>
+<td>Opt-out key ignored for iOS 27 SDK apps</td>
+<td>Glass is the default everywhere; Solid is an accessibility mode, not a theme</td>
+</tr>
+</tbody>
+</table></div>
+<p>We reproduce the <strong>material and behavior</strong>, not Apple's assets. No SF Symbols, SF Pro, Apple icons or wallpapers outside Apple platforms (see Risks R8).</p>
+<hr />
+<h2>1. Principles</h2>
+<ol>
+<li><strong>Content first, glass floats.</strong> Glass is a functional layer <em>above</em> content for navigation and controls. Content (lists, chats, streams, media) is never glass.</li>
+<li><strong>One glass layer at a time.</strong> Never stack glass on glass. Inside a glass container, children are plain (vibrant labels, fills), not new glass.</li>
+<li><strong>Depth through light, not borders.</strong> Separation comes from specular rim, dark edge, shadow and blur, not heavy strokes.</li>
+<li><strong>Liquid motion.</strong> Glass morphs, stretches and merges with springs. Elements born from a control expand out of it.</li>
+<li><strong>Calm by default.</strong> Ambient color comes from content and the aurora wallpaper. UI chrome stays neutral; accent color only for primary actions and agent state.</li>
+<li><strong>Agent transparency.</strong> Whenever the AI acts, it is visible: violet "agent" tint, live step timeline, and a Stop control within thumb reach.</li>
+<li><strong>Same app, every platform.</strong> Layout adapts (phone, tablet, desktop), material and components don't.</li>
+</ol>
+<hr />
+<h2>2. Layers and z-order</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>z</th>
+<th>Uses glass?</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content</td>
+<td>0</td>
+<td>❌ never</td>
+<td>Lists, chat bubbles, device stream, cards in a scroll view</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>10</td>
+<td>✅ regular</td>
+<td>Tab bar, toolbar, command bar, floating buttons</td>
+</tr>
+<tr>
+<td>Floating</td>
+<td>20</td>
+<td>✅ regular</td>
+<td>Remote-control dock, PiP peek, segmented over media</td>
+</tr>
+<tr>
+<td>Sheet</td>
+<td>30</td>
+<td>✅ thick</td>
+<td>Bottom sheets, confirm sheet, popovers, menus</td>
+</tr>
+<tr>
+<td>Toast</td>
+<td>40</td>
+<td>✅ regular</td>
+<td>Task done, device connected</td>
+</tr>
+<tr>
+<td>System</td>
+<td>50</td>
+<td>✅ thick</td>
+<td>Kill switch overlay, "being controlled" indicator</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cards in content are <strong>elevated solid surfaces</strong> (<code>backgroundElevated</code> with subtle translucency at most), not Liquid Glass.</p>
+<hr />
+<h2>3. The material</h2>
+<h3>3.1 Recipe (Full tier)</h3>
+<pre><code>glass(x) =
+  backdrop: blur(blurRadius) · saturate(1.8) · lens-refraction(height 20, amount 28)
+  fill:     tint(light|dark) mixed by translucency (0 clear → 1 tinted)
+  rim:      inset 1px specular (top-left, white 45-75%) + 1px outer dark edge (black 16%)
+  highlight: soft radial bloom at top (8-12% white)
+  shadow:   control | floating
+  label:    vibrant (content.primary with slight plus-lighter blending)
+</code></pre>
+<h3>3.2 Variants</h3>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Blur</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regular</code></td>
+<td>18</td>
+<td>Bars, buttons, command bar, toasts</td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td>28</td>
+<td>Sheets, menus, dialogs, popovers</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>6</td>
+<td>Light veil over busy but bright content (photos in light UI); add a scrim if text sits on it</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td>6</td>
+<td>Dark clear glass for controls over remote streams, video, camera. White labels, fixed dark tint</td>
+</tr>
+<tr>
+<td><code>tinted(accent)</code></td>
+<td>18</td>
+<td>Primary action, selected state, agent running (violet)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tiers (automatic)</h3>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Trigger</th>
+<th>Rendering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full</strong></td>
+<td>Android 13+ with capable GPU, iOS, macOS, Windows with GPU, Linux with GPU</td>
+<td>AGSL/SkSL lens + blur + rim</td>
+</tr>
+<tr>
+<td><strong>Lite</strong></td>
+<td>Android 12, low-end GPU, battery saver, thermal warning, 3 janky frames in a row</td>
+<td>Blur + tint + rim (no refraction)</td>
+</tr>
+<tr>
+<td><strong>Solid</strong></td>
+<td>Android ≤ 11, Reduce Transparency ON, user choice</td>
+<td>Opaque <code>backgroundElevated</code> + tint, same radius, rim, shadow, motion</td>
+</tr>
+</tbody>
+</table></div>
+<p>Implementation: Kyant Backdrop (<code>io.github.kyant0:backdrop</code>) <code>drawBackdrop { lens(); blur(); vibrancy() }</code> wrapped by our <code>GlassSurface(variant, shape)</code>.</p>
+<hr />
+<h2>4. Shape</h2>
+<ul>
+<li><strong>Capsules for controls</strong> (buttons, tab bar, chips, command bar, toggles).</li>
+<li><strong>Concentric corners:</strong> <code>inner radius = outer radius − padding</code>. A 26 px sheet with 12 px padding gives 14 px inner cards.</li>
+<li>Sheets: 38 px top corners on phone; detached floating sheets on tablet/desktop with 34 px all corners.</li>
+<li>Device stream frame follows the target's real screen radius (phones) or 12 px (desktops).</li>
+</ul>
+<hr />
+<h2>5. Color</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutral chrome</td>
+<td>Glass tint only; no colored bars</td>
+</tr>
+<tr>
+<td>Accent (<code>blue</code> default)</td>
+<td>Primary button, links, selection blob, focus ring. User can pick blue / violet / teal / pink / orange</td>
+</tr>
+<tr>
+<td>Agent (<code>violet</code>)</td>
+<td>Anything the AI is doing right now: running pill, step timeline active dot, agent avatar glow</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>success green, warning amber, danger red; danger only for destructive and sensitive actions</td>
+</tr>
+<tr>
+<td>Aurora wallpaper</td>
+<td>3-4 large blurred blobs (<code>aurora.a-d</code>) behind empty states, onboarding, home header. Gives glass something to refract</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contrast: all text on glass ≥ 4.5:1 (WCAG AA) measured against the <strong>worst-case backdrop</strong> (pure white and pure black behind glass). If a text fails, raise translucency locally or add a scrim.</p>
+<hr />
+<h2>6. Typography</h2>
+<ul>
+<li>Font: <strong>Inter</strong> (OFL) on all platforms; system font allowed on Apple platforms.</li>
+<li>Scale: see tokens (largeTitle 34 → caption 12). Body 17.</li>
+<li>Large titles collapse into the toolbar on scroll (glass toolbar appears).</li>
+<li>Labels on glass use weight ≥ 500 for sizes ≤ 15.</li>
+<li>Numbers in metrics use tabular figures.</li>
+<li>Vietnamese: verify diacritics never clip (line-height ≥ 1.25 × size).</li>
+</ul>
+<hr />
+<h2>7. Iconography</h2>
+<ul>
+<li>Base set: <strong>Lucide</strong> (ISC) 1.75 px stroke at 22 px, rounded caps. Custom glyphs follow the same grid.</li>
+<li>Icon buttons: 44 px glass circle, 22 px icon.</li>
+<li>Filled variant for selected tab only.</li>
+<li>Never use Apple SF Symbols outside Apple platforms.</li>
+</ul>
+<hr />
+<h2>8. Motion</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press</td>
+<td>Scale 0.96 + light bloom from touch point (snappy spring)</td>
+</tr>
+<tr>
+<td>Tab change</td>
+<td>Selection blob slides and stretches like a droplet (bouncy spring), then settles</td>
+</tr>
+<tr>
+<td>Sheet open</td>
+<td>Grows from the control that opened it (morph), smooth spring</td>
+</tr>
+<tr>
+<td>Scroll</td>
+<td>Tab bar shrinks to a compact capsule when scrolling down, expands when scrolling up</td>
+</tr>
+<tr>
+<td>Merge/split</td>
+<td>Adjacent glass buttons in a group merge into one capsule when close (<code>GlassGroup</code>)</td>
+</tr>
+<tr>
+<td>Agent running</td>
+<td>Slow 3 s violet shimmer along the rim of the command bar</td>
+</tr>
+<tr>
+<td>Reduce Motion</td>
+<td>Replace all springs and morphs with 150 ms crossfades</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>9. Components (shared, reusable)</h2>
+<p>Each component exists in HTML (<code>web/components.html</code>) and Compose (<code>packages/designsystem</code>). The name is the same in both.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Glass</th>
+<th>Key specs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlassSurface</code></td>
+<td>base</td>
+<td>variant, shape, tier-aware</td>
+</tr>
+<tr>
+<td><code>GlassButton</code></td>
+<td>regular / tinted</td>
+<td>44 h (52 large), capsule, label 15/600, icon optional</td>
+</tr>
+<tr>
+<td><code>GlassIconButton</code></td>
+<td>regular</td>
+<td>44 circle</td>
+</tr>
+<tr>
+<td><code>GlassGroup</code></td>
+<td>regular</td>
+<td>Merges adjacent buttons into one capsule with dividers</td>
+</tr>
+<tr>
+<td><code>GlassTabBar</code></td>
+<td>regular</td>
+<td>62 h floating capsule, 16 margin, 3-5 items, droplet selection</td>
+</tr>
+<tr>
+<td><code>GlassToolbar</code></td>
+<td>regular</td>
+<td>Top bar, appears on scroll; back, title, actions</td>
+</tr>
+<tr>
+<td><code>CommandBar</code></td>
+<td>regular / agent</td>
+<td>56 h capsule: mic, text, send; agent shimmer when running</td>
+</tr>
+<tr>
+<td><code>GlassSheet</code></td>
+<td>thick</td>
+<td>38 top radius, grabber, detents (medium, large)</td>
+</tr>
+<tr>
+<td><code>ConfirmSheet</code></td>
+<td>thick</td>
+<td>Sensitive action summary, 2 buttons: Cancel (glass) / Confirm (tinted, danger when destructive)</td>
+</tr>
+<tr>
+<td><code>GlassSegmented</code></td>
+<td>regular</td>
+<td>Capsule track, droplet thumb</td>
+</tr>
+<tr>
+<td><code>GlassToggle</code></td>
+<td>thumb glass</td>
+<td>52×32; thumb becomes a lens while dragging</td>
+</tr>
+<tr>
+<td><code>GlassSlider</code></td>
+<td>thumb glass</td>
+<td>4 px track, 28 px lens thumb magnifies track</td>
+</tr>
+<tr>
+<td><code>GlassChip</code></td>
+<td>regular</td>
+<td>32 h capsule, filter/suggestion</td>
+</tr>
+<tr>
+<td><code>GlassToast</code></td>
+<td>regular</td>
+<td>Top capsule, icon + text + action</td>
+</tr>
+<tr>
+<td><code>GlassMenu</code></td>
+<td>thick</td>
+<td>14 radius items, 250 w</td>
+</tr>
+<tr>
+<td><code>ListRow</code></td>
+<td>content (no glass)</td>
+<td>52 min h, icon tile 30, title/subtitle, accessory</td>
+</tr>
+<tr>
+<td><code>ElevatedCard</code></td>
+<td>content</td>
+<td>Solid elevated, radius 26</td>
+</tr>
+<tr>
+<td><code>DeviceCard</code></td>
+<td>content</td>
+<td>Platform icon, name, status dot, battery, actions</td>
+</tr>
+<tr>
+<td><code>TaskCard</code></td>
+<td>content</td>
+<td>App icon, title, progress, live thumbnail, Stop</td>
+</tr>
+<tr>
+<td><code>StepTimeline</code></td>
+<td>content</td>
+<td>Vertical steps, agent dot, screenshot thumbs</td>
+</tr>
+<tr>
+<td><code>StreamViewport</code></td>
+<td>content</td>
+<td>Remote screen, safe area for floating dock</td>
+</tr>
+<tr>
+<td><code>RemoteDock</code></td>
+<td>floating media</td>
+<td>Back/Home/Recents, keyboard, clipboard, quality, end</td>
+</tr>
+<tr>
+<td><code>AgentOrb</code></td>
+<td>special</td>
+<td>Animated aurora sphere = agent presence</td>
+</tr>
+<tr>
+<td><code>StatusDot</code></td>
+<td>n/a</td>
+<td>online green, busy violet, offline gray</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>10. Layout</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Size class</th>
+<th>Width</th>
+<th>Navigation</th>
+<th>Margins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compact (phone)</td>
+<td>&lt; 600</td>
+<td>Floating <code>GlassTabBar</code> bottom</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Medium (foldable/tablet portrait)</td>
+<td>600-839</td>
+<td>Tab bar or sidebar</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Expanded (tablet landscape)</td>
+<td>840-1199</td>
+<td>Glass sidebar</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>≥ 1200</td>
+<td>Glass sidebar + toolbar; multi-pane</td>
+<td>32</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Thumb zone: primary actions (command bar, Stop, Confirm) live in the bottom 40% on phones.</li>
+<li>Desktop windows: glass sidebar uses the OS window material where available (Mica on Windows 11, vibrancy on macOS), our glass elsewhere.</li>
+</ul>
+<hr />
+<h2>11. UX rules for an AI agent app</h2>
+<ol>
+<li><strong>Say what you will do, then do it.</strong> Before multi-step tasks, show a one-line plan.</li>
+<li><strong>Never surprise.</strong> Sensitive actions always open <code>ConfirmSheet</code> with recipient, content, app and device.</li>
+<li><strong>Stop is always one tap away</strong> (command bar turns into Stop while running; notification has Stop; kill switch).</li>
+<li><strong>Show, don't hide, background work.</strong> Live thumbnail + progress in notification and in Tasks.</li>
+<li><strong>Ask one question at a time</strong> when ambiguous ("Which Minh? Minh Anh or Minh Trần").</li>
+<li><strong>Takeover is a feature.</strong> When the agent needs a login/captcha/OTP, hand over with a clear banner; resume automatically.</li>
+<li><strong>Explain failures plainly</strong> with a next step ("Shopee blocked automation on hidden screens. Run on main screen?").</li>
+<li><strong>Cost is visible</strong> for paid providers (token/cost estimate per task).</li>
+<li><strong>Remote control is always announced</strong> on the target (persistent indicator + system notification).</li>
+</ol>
+<hr />
+<h2>12. Accessibility checklist</h2>
+<ul>
+<li>[ ] Text contrast ≥ 4.5:1 on worst-case backdrop at every translucency value</li>
+<li>[ ] Hit targets ≥ 44 pt (48 dp on Android)</li>
+<li>[ ] Dynamic type / font scale to 200% without truncating actions</li>
+<li>[ ] Reduce Transparency → Solid tier; Increase Contrast → stronger rim + darker tint</li>
+<li>[ ] Reduce Motion → crossfades</li>
+<li>[ ] Screen reader labels for every icon button; agent step updates announced politely</li>
+<li>[ ] Focus rings visible on desktop (2 px accent outside the rim)</li>
+</ul>
+<hr />
+<h2>13. Do / Don't</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Do</th>
+<th>Don't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glass for bars, buttons, sheets floating over content</td>
+<td>Glass on list rows, chat bubbles, cards inside scroll</td>
+</tr>
+<tr>
+<td>One glass layer; plain fills inside</td>
+<td>Glass inside glass</td>
+</tr>
+<tr>
+<td><code>media</code> variant (+ scrim) over video/stream</td>
+<td>Light clear glass over dark busy content</td>
+</tr>
+<tr>
+<td>Accent for one primary action per view</td>
+<td>Multiple tinted buttons competing</td>
+</tr>
+<tr>
+<td>Springs and morphs</td>
+<td>Linear slides, instant pops</td>
+</tr>
+<tr>
+<td>Our icons (Lucide) and Inter</td>
+<td>SF Symbols / SF Pro outside Apple platforms</td>
+</tr>
+<tr>
+<td>Test on mid-range Android at Lite tier</td>
+<td>Ship effects that drop below 60 fps</td>
+</tr>
+</tbody>
+</table></div></article>
+</body>
+</html>

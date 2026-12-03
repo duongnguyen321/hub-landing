@@ -1,0 +1,126 @@
+name: Build and deploy Hub landing
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hub-landing-production
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://admin:build-only@127.0.0.1:5432/hub-landing
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check generated source
+        run: bun run check
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build
+        run: bun run build
+
+      - name: Verify rendered SEO
+        run: |
+          set -euo pipefail
+          bun run start > "$RUNNER_TEMP/hub-landing-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4317/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          DESIGN_URL=http://127.0.0.1:4317 bun run verify:seo
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USERNAME: ${{ secrets.SERVER_USERNAME }}
+          SERVER_PATH: ${{ secrets.SERVER_PATH }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SERVER_SSH_KEY" > "$HOME/.ssh/hub-landing"
+          printf '%s\n' "$SERVER_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/hub-landing" "$HOME/.ssh/known_hosts"
+
+          ssh -i "$HOME/.ssh/hub-landing" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            "$SERVER_USERNAME@$SERVER_IP" \
+            "APP_BASE='$SERVER_PATH' bash -s" <<'REMOTE'
+          set -euo pipefail
+          APP_DIR="$APP_BASE/hub-landing"
+
+          if [ ! -s "$APP_BASE/hub-landing.env" ]; then
+            echo "Missing $APP_BASE/hub-landing.env" >&2
+            exit 1
+          fi
+
+          export NVM_DIR="$HOME/.nvm"
+          if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+            curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+          fi
+          . "$NVM_DIR/nvm.sh"
+          nvm install 22
+          nvm use 22
+
+          if ! command -v bun >/dev/null 2>&1; then
+            curl -fsSL https://bun.sh/install | bash
+          fi
+          export PATH="$HOME/.bun/bin:$PATH"
+
+          if [ ! -d "$APP_DIR/.git" ]; then
+            git clone --branch main https://github.com/duongnguyen321/hub-landing.git "$APP_DIR"
+          else
+            git -C "$APP_DIR" fetch --prune origin main
+            git -C "$APP_DIR" reset --hard origin/main
+          fi
+
+          ln -sfn "$APP_BASE/hub-landing.env" "$APP_DIR/.env.local"
+          cd "$APP_DIR"
+          bun install --frozen-lockfile
+          bun run db:deploy
+          bun run build
+          pm2 startOrReload ecosystem.config.cjs --update-env
+          pm2 save
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:4317/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "hub-landing did not become healthy" >&2
+          exit 1
+          REMOTE

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-tier="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub · Liquid Glass Components</title>
+<!-- Hub search and sharing metadata -->
+<meta name="description" content="Explore Hub interface components in light and dark mode, including buttons, forms, navigation, task cards, and adaptable Liquid Glass materials.">
+<meta name="application-name" content="Hub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hub · Liquid Glass Components">
+<meta property="og:description" content="Explore Hub interface components in light and dark mode, including buttons, forms, navigation, task cards, and adaptable Liquid Glass materials.">
+<meta property="og:url" content="https://hub.duonguyen.site/components">
+<meta property="og:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hub connects a phone and computer in one workspace.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hub · Liquid Glass Components">
+<meta name="twitter:description" content="Explore Hub interface components in light and dark mode, including buttons, forms, navigation, task cards, and adaptable Liquid Glass materials.">
+<meta name="twitter:image" content="https://hub.duonguyen.site/og/overview.png">
+<meta name="twitter:image:alt" content="Hub connects a phone and computer in one workspace.">
+<link rel="canonical" href="https://hub.duonguyen.site/components">
+<link rel="icon" href="assets/brand/favicon.ico?v=321269163c23" sizes="any">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="assets/brand/site.webmanifest">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)">
+<!-- /Hub search and sharing metadata -->
+<link rel="stylesheet" href="glass.css">
+<script src="motion.js"></script>
+<script src="glass.js"></script>
+<style>
+  body { min-height: 100vh; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 96px 32px 120px; }
+  .topbar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 10px 0 18px; border-radius: 999px; }
+  .topbar .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--font); margin-right: 6px; }
+  .topbar .lbl { font: 600 12px/1 var(--font); color: var(--fg-2); }
+  .topbar .rng { width: 130px; }
+  .sw { width: 22px; height: 22px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+  h1 { margin: 0 0 6px; }
+  .lead { color: var(--fg-2); max-width: 760px; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid .wide { grid-column: 1 / -1; }
+  .blk h3 { margin: 0 0 4px; font: 650 18px/1.2 var(--font); }
+  .blk p { margin: 0 0 12px; font-size: 13px; color: var(--fg-2); }
+  .blk code { font-family: var(--mono); font-size: 12px; background: var(--fill); padding: 2px 6px; border-radius: 6px; }
+  .stage { position: relative; border-radius: 28px; padding: 28px; min-height: 180px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; overflow: hidden; }
+  /* busy content behind glass so refraction is visible */
+  .stage .bg { position: absolute; inset: 0; z-index: -1; opacity: .9; background:
+      repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.35) 38px 40px),
+      repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.25) 38px 40px); }
+  html[data-theme="dark"] .stage .bg { background:
+      repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.08) 38px 40px),
+      repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.06) 38px 40px); }
+  .stage .txt { position: absolute; inset: 18px; z-index: -1; font: 800 64px/0.95 var(--font); letter-spacing: -2px; color: rgba(255,255,255,.55); pointer-events: none; }
+  html[data-theme="dark"] .stage .txt { color: rgba(255,255,255,.12); }
+  .spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatch { border-radius: 18px; padding: 12px; background: var(--bg-elev); box-shadow: 0 1px 2px rgba(0,0,0,.06); font-size: 12px; }
+  .swatch .c { height: 56px; border-radius: 12px; margin-bottom: 8px; }
+  .type-row { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--sep); }
+  .type-row .k { width: 110px; font: 500 12px/1 var(--mono); color: var(--fg-2); flex: none; }
+  .demo-phone { width: 360px; height: 300px; border-radius: 34px; position: relative; overflow: hidden; }
+
+  @media (max-width: 700px) {
+    .topbar { position: relative; top: auto; left: auto; right: auto; transform: none; z-index: 100; width: auto; max-width: none; height: auto; min-height: 0; box-sizing: border-box; flex-wrap: wrap; justify-content: flex-start; overflow: visible; padding: 16px; margin: 14px 16px 0; gap: 12px; border-radius: 24px; }
+    .topbar > * { flex: 0 0 auto; }
+    .topbar .brand { flex: 1 0 100%; margin-right: 0; font-size: 18px; }
+    .topbar .lbl { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; }
+    .topbar .seg { flex: 0 1 auto; min-width: 0; }
+    .topbar input[type="range"] { width: 116px !important; max-width: none; }
+    .page { max-width: none; padding: 20px 16px 120px; }
+  }
+</style>
+<link rel="stylesheet" href="motion.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hub.duonguyen.site/#organization","name":"Hub","url":"https://hub.duonguyen.site/","logo":{"@type":"ImageObject","url":"https://hub.duonguyen.site/icons/icon-512.png","width":512,"height":512},"slogan":"Your AI, on every device."},{"@type":"WebSite","@id":"https://hub.duonguyen.site/#website","name":"Hub","alternateName":"Hub AI","url":"https://hub.duonguyen.site/","description":"Meet Hub, your AI assistant across phones and computers. Explore the demo, follow the roadmap, and join the waitlist for early access.","inLanguage":"en","publisher":{"@id":"https://hub.duonguyen.site/#organization"}},{"@type":"WebPage","@id":"https://hub.duonguyen.site/components#webpage","url":"https://hub.duonguyen.site/components","name":"Hub · Liquid Glass Components","description":"Explore Hub interface components in light and dark mode, including buttons, forms, navigation, task cards, and adaptable Liquid Glass materials.","inLanguage":"en","isPartOf":{"@id":"https://hub.duonguyen.site/#website"},"about":{"@id":"https://hub.duonguyen.site/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://hub.duonguyen.site/og/overview.png","width":1200,"height":630},"breadcrumb":{"@id":"https://hub.duonguyen.site/components#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://hub.duonguyen.site/components#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Hub","item":"https://hub.duonguyen.site/"},{"@type":"ListItem","position":2,"name":"Design overview","item":"https://hub.duonguyen.site/index"},{"@type":"ListItem","position":3,"name":"Liquid Glass Components","item":"https://hub.duonguyen.site/components"}]}]}</script>
+<script id="microsoft-clarity" src="clarity.js" defer></script>
+</head>
+<body>
+
+<!-- Playground controls (glass toolbar) -->
+<div class="motion-header-slot">
+<div class="topbar glass float">
+  <div class="brand"><div class="orb sm"></div>Hub Glass</div>
+  <div class="tool-control"><span class="lbl">Theme</span><div class="seg glass" style="height:36px"><span class="on press" data-set-theme="light">Light</span><span class="press" data-set-theme="dark">Dark</span></div></div>
+  <div class="tool-control"><span class="lbl">Tier</span><div class="seg glass" style="height:36px"><span class="on press" data-set-tier="full">Full</span><span class="press" data-set-tier="lite">Lite</span><span class="press" data-set-tier="solid">Solid</span></div></div>
+  <div class="tool-control"><span class="lbl">Clear ↔ Tinted</span><input class="glass-range rng" type="range" min="0" max="100" value="35" data-translucency></div>
+  <div class="tool-swatches" aria-label="Accent color">
+    <span class="lbl">Accent</span>
+    <button class="sw" style="background:#3d7bff" data-set-accent="#3d7bff" aria-label="Blue"></button>
+    <button class="sw" style="background:#8b5cf6" data-set-accent="#8b5cf6" aria-label="Violet"></button>
+    <button class="sw" style="background:#14b8a6" data-set-accent="#14b8a6" aria-label="Teal"></button>
+    <button class="sw" style="background:#f0508c" data-set-accent="#f0508c" aria-label="Pink"></button>
+    <button class="sw" style="background:#ff8a3d" data-set-accent="#ff8a3d" aria-label="Orange"></button>
+  </div>
+</div>
+</div>
+
+<div class="page">
+  <h1 class="t-large">Components</h1>
+  <p class="lead">Every shared component of Hub, rendered with the Liquid Glass material. Names match <code>packages/designsystem</code> in Compose. Use the toolbar to switch theme, glass tier and the translucency slider (iOS 27 style). Refraction is visible in Chromium browsers on the Full tier.</p>
+
+  <div class="grid">
+
+    <!-- Foundations: color -->
+    <section class="blk wide">
+      <h3>Color</h3>
+      <p>Neutral chrome, one accent, violet for the agent. Status colors only for state.</p>
+      <div class="spec">
+        <div class="swatch"><div class="c" style="background:var(--accent)"></div><b>accent</b><br><span class="t-mono">#3D7BFF</span></div>
+        <div class="swatch"><div class="c" style="background:var(--agent)"></div><b>agent</b><br><span class="t-mono">#8B5CF6</span></div>
+        <div class="swatch"><div class="c" style="background:var(--success)"></div><b>success</b><br><span class="t-mono">#22C55E</span></div>
+        <div class="swatch"><div class="c" style="background:var(--warning)"></div><b>warning</b><br><span class="t-mono">#F5A524</span></div>
+        <div class="swatch"><div class="c" style="background:var(--danger)"></div><b>danger</b><br><span class="t-mono">#FF4D5E</span></div>
+        <div class="swatch"><div class="c aurora" style="background:none"></div><b>aurora</b><br><span class="t-mono">a · b · c · d</span></div>
+        <div class="swatch"><div class="c" style="background:var(--bg); box-shadow: inset 0 0 0 1px var(--sep)"></div><b>background</b><br><span class="t-mono">#EEF1F7 / #07080D</span></div>
+        <div class="swatch"><div class="c" style="background:var(--bg-elev); box-shadow: inset 0 0 0 1px var(--sep)"></div><b>elevated</b><br><span class="t-mono">#FFFFFF / #14161F</span></div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="blk wide">
+      <h3>Typography · Inter</h3>
+      <p>Large titles collapse into the glass toolbar on scroll. Vietnamese diacritics need line-height ≥ 1.25.</p>
+      <div class="card">
+        <div class="type-row"><span class="k">largeTitle 34</span><span class="t-large">Thiết bị của bạn</span></div>
+        <div class="type-row"><span class="k">title1 28</span><span class="t-title1">Background tasks</span></div>
+        <div class="type-row"><span class="k">title2 22</span><span class="t-title2">Pair a new device</span></div>
+        <div class="type-row"><span class="k">headline 17</span><span class="t-head">Calling Minh on Telegram</span></div>
+        <div class="type-row"><span class="k">body 17</span><span class="t-body">Hub will open Telegram, find the contact and start a voice call.</span></div>
+        <div class="type-row"><span class="k">subhead 15</span><span class="t-sub fg2">Galaxy S26 · Online · 82%</span></div>
+        <div class="type-row"><span class="k">footnote 13</span><span class="t-foot fg2">Screenshots go only to the AI provider for that step, never kept by Hub.</span></div>
+        <div class="type-row" style="border:0"><span class="k">caption 12</span><span class="t-cap fg3">STEP 3 OF 5 · 2.4 s</span></div>
+      </div>
+    </section>
+
+    <!-- GlassSurface -->
+    <section class="blk wide">
+      <h3>GlassSurface · variants</h3>
+      <p><code>regular</code> bars and buttons · <code>thick</code> sheets and menus · <code>clear</code> light veil · <code>media</code> dark clear glass over streams/photos · <code>tint</code> primary / agent / danger.</p>
+      <div class="stage aurora"><div class="bg"></div><div class="txt">LIQUID<br>GLASS</div>
+        <div class="glass center" style="width:170px;height:110px;border-radius:26px"><b>regular</b></div>
+        <div class="glass thick center" style="width:170px;height:110px;border-radius:26px"><b>thick</b></div>
+        <div class="glass clear center" style="width:170px;height:110px;border-radius:26px"><b>clear</b></div>
+        <div class="glass media center" style="width:170px;height:110px;border-radius:26px"><b>media</b></div>
+        <div class="glass tint center" style="width:170px;height:110px;border-radius:26px"><b>tint · accent</b></div>
+        <div class="glass tint agent center" style="width:170px;height:110px;border-radius:26px"><b>tint · agent</b></div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="blk">
+      <h3>GlassButton · GlassIconButton</h3>
+      <p>44 px capsule (52 large). One tinted primary per view.</p>
+      <div class="stage aurora soft"><div class="bg"></div>
+        <button class="btn glass press">Cancel</button>
+        <button class="btn glass tint press">Continue</button>
+        <button class="btn glass tint danger press"><i data-i="trash" class="sm"></i>Delete</button>
+        <button class="btn lg glass tint agent press"><i data-i="sparkles" class="sm"></i>Run task</button>
+        <button class="icon-btn glass press" aria-label="Add"><i data-i="plus"></i></button>
+        <button class="icon-btn glass press" aria-label="Microphone"><i data-i="mic"></i></button>
+        <button class="icon-btn glass tint press" aria-label="Send"><i data-i="up"></i></button>
+        <button class="btn glass disabled">Disabled</button>
+      </div>
+    </section>
+
+    <!-- Group -->
+    <section class="blk">
+      <h3>GlassGroup</h3>
+      <p>Adjacent actions merge into one capsule with hairline dividers.</p>
+      <div class="stage aurora soft"><div class="bg"></div>
+        <div class="group glass"><button aria-label="Back"><i data-i="left"></i></button><span class="div"></span><button aria-label="Forward"><i data-i="right"></i></button></div>
+        <div class="group glass"><button><i data-i="copy" class="sm"></i></button><span class="div"></span><button><i data-i="clipboard" class="sm"></i></button><span class="div"></span><button><i data-i="more"></i></button></div>
+        <div class="group glass"><button><i data-i="navBack" class="sm"></i></button><button><i data-i="navHome" class="sm"></i></button><button><i data-i="navRecents" class="sm"></i></button></div>
+      </div>
+    </section>
+
+    <!-- Command bar -->
+    <section class="blk wide">
+      <h3>CommandBar</h3>
+      <p>The heart of Hub. Idle, typing, and running (violet rim shimmer, send turns into Stop).</p>
+      <div class="stage aurora" style="flex-direction:column; align-items:stretch"><div class="bg"></div>
+        <div class="cmdbar glass float"><button class="icon-btn sm" style="background:none" aria-label="Voice"><i data-i="mic"></i></button><div class="input">Ask Hub to do anything…</div><button class="icon-btn sm" style="background:none"><i data-i="devices" class="sm"></i></button><button class="send" aria-label="Send"><i data-i="up" class="sm"></i></button></div>
+        <div class="cmdbar glass float"><button class="icon-btn sm" style="background:none"><i data-i="mic"></i></button><div class="input filled">Mở Telegram và gọi cho Minh</div><span class="chip" style="background:var(--fill);height:28px;font-size:12px"><i data-i="smartphone"></i>Pixel 10</span><button class="send"><i data-i="up" class="sm"></i></button></div>
+        <div class="cmdbar glass float running"><div class="orb sm" style="margin-left:6px"></div><div class="input filled">Calling Minh on Telegram · step 3 of 4</div><button class="send" aria-label="Stop"><i data-i="stop" class="sm"></i></button></div>
+      </div>
+    </section>
+
+    <!-- Tab bar -->
+    <section class="blk">
+      <h3>GlassTabBar</h3>
+      <p>Floating capsule, 62 px, droplet selection. Optional detached search button.</p>
+      <div class="demo-phone aurora"><div class="stage" style="position:absolute;inset:0;padding:0"><div class="bg"></div><div class="txt">Home</div></div>
+        <nav class="tabbar glass float with-search" style="bottom:20px">
+          <div class="tab on"><i data-i="home"></i>Home</div>
+          <div class="tab"><i data-i="devices"></i>Devices</div>
+          <div class="tab"><i data-i="tasks"></i>Tasks</div>
+          <div class="tab"><i data-i="routines"></i>Routines</div>
+        </nav>
+        <div class="tab-search glass float" style="bottom:20px"><i data-i="search"></i></div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="blk">
+      <h3>GlassToolbar</h3>
+      <p>Appears when the large title scrolls away. Floating controls, no full-width bar.</p>
+      <div class="demo-phone aurora soft"><div class="stage" style="position:absolute;inset:0;padding:0"><div class="bg"></div></div>
+        <div class="toolbar" style="position:absolute;top:14px;left:0;right:0">
+          <button class="icon-btn glass press"><i data-i="left"></i></button>
+          <div class="title">Galaxy S26</div>
+          <div class="group glass"><button><i data-i="maximize" class="sm"></i></button><span class="div"></span><button><i data-i="more"></i></button></div>
+        </div>
+        <div style="position:absolute;top:84px;left:16px;right:16px" class="list">
+          <div class="row"><div class="tile" style="background:#3d7bff"><i data-i="wifi"></i></div><div class="main"><div class="ttl">Network</div></div><div class="acc">Wi-Fi 6 · LAN<i data-i="right" class="sm"></i></div></div>
+          <div class="row"><div class="tile" style="background:#22c55e"><i data-i="battery"></i></div><div class="main"><div class="ttl">Battery</div></div><div class="acc">82%</div></div>
+          <div class="row"><div class="tile" style="background:#8b5cf6"><i data-i="shield"></i></div><div class="main"><div class="ttl">Control access</div></div><div class="acc">Full</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmented, toggle, slider, chips -->
+    <section class="blk">
+      <h3>Segmented · Toggle · Slider</h3>
+      <p>Toggle thumb turns into a lens while dragged. Slider thumb magnifies the track.</p>
+      <div class="stage aurora soft" style="flex-direction:column;align-items:stretch"><div class="bg"></div>
+        <div class="seg glass" style="width:100%"><span class="on">Full</span><span>Lite</span><span>Solid</span></div>
+        <div class="row-flex"><div class="toggle on"></div><div class="toggle"></div><div class="toggle on lens"></div><span class="t-foot fg2">on · off · dragging (lens)</span></div>
+        <div class="slider" style="--v:62%"><div class="track"><i></i></div><div class="thumb"></div></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h3>GlassChip</h3>
+      <p>Suggestions under the command bar, filters on lists.</p>
+      <div class="stage aurora soft"><div class="bg"></div>
+        <span class="chip glass press"><i data-i="phone"></i>Call Mom</span>
+        <span class="chip glass press"><i data-i="send"></i>Telegram Minh</span>
+        <span class="chip glass press"><i data-i="calendar"></i>Add to calendar</span>
+        <span class="chip glass tint press"><i data-i="check"></i>Online</span>
+        <span class="chip glass press"><i data-i="bag"></i>Check orders</span>
+      </div>
+    </section>
+
+    <!-- Sheet + confirm -->
+    <section class="blk">
+      <h3>GlassSheet · ConfirmSheet</h3>
+      <p>Thick glass, 38 px top radius. Confirm sheet appears before every sensitive action.</p>
+      <div class="demo-phone aurora" style="height:420px"><div class="stage" style="position:absolute;inset:0;padding:0"><div class="bg"></div></div>
+        <div class="scrim"></div>
+        <div class="sheet glass thick" style="position:absolute;left:0;right:0;bottom:0;z-index:30">
+          <div class="grabber"></div>
+          <div class="row-flex"><span class="pill danger"><i data-i="shield" class="sm"></i>Needs your OK</span></div>
+          <div class="t-title3 mt3">Send message on Zalo?</div>
+          <div class="list mt3">
+            <div class="row"><div class="main"><div class="sub">To</div><div class="ttl">Lan Nguyễn</div></div></div>
+            <div class="row"><div class="main"><div class="sub">Message</div><div class="ttl">"Mình tới trễ 10 phút nha"</div></div></div>
+          </div>
+          <div class="row-flex mt4"><button class="btn glass grow press">Cancel</button><button class="btn glass tint grow press">Send</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu + toast -->
+    <section class="blk">
+      <h3>GlassMenu · GlassToast</h3>
+      <p>Menus grow from their button. Toasts float at the top, never block.</p>
+      <div class="stage aurora soft" style="align-items:flex-start;min-height:420px"><div class="bg"></div>
+        <div class="col">
+          <div class="toast glass float"><i data-i="check" class="sm" style="color:var(--success)"></i>Called Minh · 12 s<span class="act">View</span></div>
+          <div class="toast glass float"><i data-i="smartphone" class="sm"></i>MacBook is viewing this phone<span class="act" style="color:var(--danger)">End</span></div>
+          <div class="menu glass thick">
+            <div class="mi hl"><i data-i="eye" class="sm"></i>View screen</div>
+            <div class="mi"><i data-i="hand" class="sm"></i>Take control</div>
+            <div class="mi"><i data-i="terminal" class="sm"></i>Open shell</div>
+            <div class="mi"><i data-i="download" class="sm"></i>Send file</div>
+            <div class="sep"></div>
+            <div class="mi danger"><i data-i="power" class="sm"></i>Unpair device</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content components -->
+    <section class="blk">
+      <h3>DeviceCard · StatusDot</h3>
+      <p>Content layer: solid elevated card, never glass.</p>
+      <div class="col">
+        <div class="card device"><div class="pic"><i data-i="smartphone"></i></div><div><div class="name">Galaxy S26</div><div class="meta"><span class="dot on"></span>Online · 82% · LAN</div></div><button class="icon-btn glass press"><i data-i="eye" class="sm"></i></button></div>
+        <div class="card device"><div class="pic"><i data-i="laptop"></i></div><div><div class="name">MacBook Pro</div><div class="meta"><span class="dot busy"></span>Running 1 task</div></div><button class="icon-btn glass press"><i data-i="eye" class="sm"></i></button></div>
+        <div class="card device"><div class="pic"><i data-i="server"></i></div><div><div class="name">home-server</div><div class="meta"><span class="dot"></span>Offline · 3 h ago</div></div><button class="icon-btn glass press"><i data-i="more"></i></button></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h3>TaskCard · StepTimeline</h3>
+      <p>Background task with live thumbnail; timeline shows what the agent did.</p>
+      <div class="col">
+        <div class="card task"><div class="thumb"></div><div><div class="t-head">Check Shopee orders</div><div class="t-foot fg2">Background · hidden screen · 18 s</div><div class="progress" style="--v:64%"><i></i></div></div><button class="icon-btn glass press" aria-label="Stop"><i data-i="stop" class="sm"></i></button></div>
+        <div class="card"><div class="steps">
+          <div class="step"><div class="st">Opened Telegram</div><div class="sd">0.8 s</div></div>
+          <div class="step"><div class="st">Found contact "Minh Anh"</div><div class="sd">Matched 1 of 2 · asked you</div></div>
+          <div class="step now"><div class="st">Starting voice call</div><div class="sd">Waiting for answer…</div></div>
+          <div class="step todo"><div class="st">Done</div></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- List rows + field -->
+    <section class="blk">
+      <h3>ListRow · Field</h3>
+      <p>Rows: 52 px min, 30 px icon tile, hairline separators indented to text.</p>
+      <div class="list">
+        <div class="row"><div class="tile" style="background:#111"><i data-i="sparkles"></i></div><div class="main"><div class="ttl">OpenAI</div><div class="sub">gpt-5.x · API key</div></div><div class="acc"><span class="dot on"></span><i data-i="right" class="sm"></i></div></div>
+        <div class="row"><div class="tile" style="background:#d97757"><i data-i="sparkles"></i></div><div class="main"><div class="ttl">Anthropic</div><div class="sub">Claude · API key</div></div><div class="acc"><i data-i="right" class="sm"></i></div></div>
+        <div class="row"><div class="tile" style="background:#14b8a6"><i data-i="cpu"></i></div><div class="main"><div class="ttl">Hub AI</div><div class="sub">Included credits · per-plan models</div></div><div class="acc">Default</div></div>
+      </div>
+      <label class="field-label">Base URL</label>
+      <div class="field"><i data-i="link" class="sm fg3"></i><span>https://api.example.com/v1</span></div>
+      <label class="field-label">API key</label>
+      <div class="field"><i data-i="key" class="sm fg3"></i><span class="ph">sk-••••••••••••</span></div>
+    </section>
+
+    <section class="blk">
+      <h3>AgentOrb · Pills</h3>
+      <p>The orb is Hub's presence: idle (slow hue), listening, acting.</p>
+      <div class="stage aurora soft"><div class="bg"></div>
+        <div class="orb xl"></div><div class="orb"></div><div class="orb sm"></div>
+        <div class="col" style="align-items:flex-start">
+          <span class="pill agent"><span class="dot busy"></span>Agent acting</span>
+          <span class="pill ok"><i data-i="check" class="sm"></i>Done</span>
+          <span class="pill warn"><i data-i="hand" class="sm"></i>Your turn</span>
+          <span class="pill danger"><i data-i="eye" class="sm"></i>Being viewed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remote dock -->
+    <section class="blk wide">
+      <h3>StreamViewport · RemoteDock</h3>
+      <p>Clear glass over the live stream with a gradient scrim. Navigation keys, keyboard, clipboard, quality, end.</p>
+      <div class="stage" style="background:linear-gradient(135deg,#1d2a5a,#5b2a6e 45%,#0f766e); min-height:220px; justify-content:center">
+        <div style="position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(transparent,rgba(0,0,0,.45))"></div>
+        <div class="dock glass media" style="position:relative">
+          <button class="icon-btn"><i data-i="navBack" class="sm"></i></button>
+          <button class="icon-btn"><i data-i="navHome" class="sm"></i></button>
+          <button class="icon-btn"><i data-i="navRecents" class="sm"></i></button>
+          <span class="div"></span>
+          <button class="icon-btn"><i data-i="keyboard" class="sm"></i></button>
+          <button class="icon-btn"><i data-i="clipboard" class="sm"></i></button>
+          <button class="icon-btn"><i data-i="hd" class="sm"></i></button>
+          <span class="div"></span>
+          <button class="icon-btn" style="color:#ff6b78"><i data-i="power" class="sm"></i></button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

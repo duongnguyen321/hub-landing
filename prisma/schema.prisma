@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output = "../generated/prisma"
+  moduleFormat = "esm"
+}
+datasource db {
+  provider = "postgresql"
+}
+model WaitlistEntry {
+  id String @id @default(cuid())
+  email String @unique
+  name String?
+  platforms String[] @default([])
+  confirmedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model SiteSetting {
+  key String @id
+  value Json
+  updatedAt DateTime @updatedAt
+}
+model RequestLimit {
+  key String @id
+  count Int @default(1)
+  expiresAt DateTime
+}
